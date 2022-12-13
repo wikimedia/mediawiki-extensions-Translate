@@ -50,6 +50,7 @@ use MediaWiki\Html\Html;
 use MediaWiki\Language\Language;
 use MediaWiki\Language\LanguageNameUtils;
 use MediaWiki\Logging\LogFormatter;
+use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Page\LinkBatchFactory;
@@ -114,9 +115,6 @@ class HookHandler implements
 
 	/** Do late setup that depends on configuration. */
 	public static function setupTranslate(): void {
-		global $wgLogTypes;
-		$hooks = [];
-
 		/*
 		 * Text that will be shown in translations if the translation is outdated.
 		 * Must be something that does not conflict with actual content.
@@ -125,14 +123,41 @@ class HookHandler implements
 			define( 'TRANSLATE_FUZZY', '!!FUZZY!!' );
 		}
 
+		$settingsBuilder = SettingsBuilder::getInstance();
+		$dynamicConfig = self::getDynamicConfig( $settingsBuilder->getConfig() );
+
+		$settingsBuilder->registerHookHandlers( $dynamicConfig['hooks'] );
+		$settingsBuilder->putConfigValues( $dynamicConfig['config'] );
+		// Apply the values immediately, as the old code that set globals did.
+		// Then the callbacks of other extensions can read the values, and the values
+		// that getDynamicConfig() calculated from the current config do not become old.
+		$settingsBuilder->apply();
+	}
+
+	/**
+	 * Get the configuration values and the hook handlers that depend on other configuration.
+	 *
+	 * The caller gives the returned configuration values to SettingsBuilder::putConfigValues().
+	 * That method merges a value only if the config schema has a merge strategy for it.
+	 * The schema has merge strategies for core settings, but not for the settings of Translate.
+	 * Thus for the settings of Translate, this method must return the full value.
+	 *
+	 * @internal For use by setupTranslate() and by tests only
+	 * @param Config $config The configuration that is loaded at this time
+	 * @return array{config:array,hooks:array}
+	 *  - config: Configuration values to put, keyed by the setting name
+	 *  - hooks: Hook handlers to register, keyed by the hook name
+	 */
+	public static function getDynamicConfig( Config $config ): array {
+		$newConfig = [];
+		$hooks = [];
+
 		$hooks['PageSaveComplete'][] = TranslateEditAddons::onSaveComplete( ... );
 
 		// Page translation setup check and init if enabled.
-		global $wgEnablePageTranslation;
-		if ( $wgEnablePageTranslation ) {
+		if ( $config->get( ConfigNames::EnablePageTranslation ) ) {
 			// Special page and the right to use it
-			global $wgSpecialPages, $wgAvailableRights;
-			$wgSpecialPages['PageTranslation'] = [
+			$newConfig[MainConfigNames::SpecialPages]['PageTranslation'] = [
 				'class' => PageTranslationSpecialPage::class,
 				'services' => [
 					'LanguageFactory',
@@ -147,7 +172,7 @@ class HookHandler implements
 					'FormatterFactory'
 				]
 			];
-			$wgSpecialPages['PageTranslationDeletePage'] = [
+			$newConfig[MainConfigNames::SpecialPages]['PageTranslationDeletePage'] = [
 				'class' => DeleteTranslatableBundleSpecialPage::class,
 				'services' => [
 					'PermissionManager',
@@ -157,12 +182,10 @@ class HookHandler implements
 			];
 
 			// right-pagetranslation action-pagetranslation
-			$wgAvailableRights[] = 'pagetranslation';
+			$newConfig[MainConfigNames::AvailableRights][] = 'pagetranslation';
 
-			$wgSpecialPages['PageMigration'] = MigrateTranslatablePageSpecialPage::class;
-			$wgSpecialPages['PagePreparation'] = PrepareTranslatablePageSpecialPage::class;
-
-			global $wgActionFilteredLogs, $wgLogActionsHandlers;
+			$newConfig[MainConfigNames::SpecialPages]['PageMigration'] = MigrateTranslatablePageSpecialPage::class;
+			$newConfig[MainConfigNames::SpecialPages]['PagePreparation'] = PrepareTranslatablePageSpecialPage::class;
 
 			// log-description-pagetranslation log-name-pagetranslation logentry-pagetranslation-mark
 			// logentry-pagetranslation-unmark logentry-pagetranslation-moveok
@@ -171,23 +194,36 @@ class HookHandler implements
 			// logentry-pagetranslation-deletelnok logentry-pagetranslation-encourage
 			// logentry-pagetranslation-discourage logentry-pagetranslation-prioritylanguages
 			// logentry-pagetranslation-associate logentry-pagetranslation-dissociate
-			if ( !in_array( 'pagetranslation', $wgLogTypes ) ) {
-				$wgLogTypes[] = 'pagetranslation';
+			if ( !in_array( 'pagetranslation', $config->get( MainConfigNames::LogTypes ) ) ) {
+				$newConfig[MainConfigNames::LogTypes][] = 'pagetranslation';
 			}
-			$wgLogActionsHandlers['pagetranslation/mark'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/unmark'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/moveok'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/movenok'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/deletelok'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/deletefok'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/deletelnok'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/deletefnok'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/encourage'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/discourage'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/prioritylanguages'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/associate'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['pagetranslation/dissociate'] = TranslatableBundleLogFormatter::class;
-			$wgActionFilteredLogs['pagetranslation'] = [
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/mark'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/unmark'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/moveok'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/movenok'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/deletelok'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/deletefok'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/deletelnok'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/deletefnok'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/encourage'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/discourage'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/prioritylanguages'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/associate'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['pagetranslation/dissociate'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::ActionFilteredLogs]['pagetranslation'] = [
 				'mark' => [ 'mark' ],
 				'unmark' => [ 'unmark' ],
 				'move' => [ 'moveok', 'movenok' ],
@@ -197,38 +233,41 @@ class HookHandler implements
 				'prioritylanguages' => [ 'prioritylanguages' ],
 				'aggregategroups' => [ 'associate', 'dissociate' ],
 			];
-
-			if ( !in_array( 'messagebundle', $wgLogTypes ) ) {
-				$wgLogTypes[] = 'messagebundle';
+			if ( !in_array( 'messagebundle', $config->get( MainConfigNames::LogTypes ) ) ) {
+				$newConfig[MainConfigNames::LogTypes][] = 'messagebundle';
 			}
-			$wgLogActionsHandlers['messagebundle/moveok'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['messagebundle/movenok'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['messagebundle/deletefok'] = TranslatableBundleLogFormatter::class;
-			$wgLogActionsHandlers['messagebundle/deletefnok'] = TranslatableBundleLogFormatter::class;
-			$wgActionFilteredLogs['messagebundle'] = [
+			$newConfig[MainConfigNames::LogActionsHandlers]['messagebundle/moveok'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['messagebundle/movenok'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['messagebundle/deletefok'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['messagebundle/deletefnok'] =
+				TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::ActionFilteredLogs]['messagebundle'] = [
 				'move' => [ 'moveok', 'movenok' ],
 				'delete' => [ 'deletefok', 'deletefnok' ],
 			];
 
-			$wgLogActionsHandlers['import/translatable-bundle'] = TranslatableBundleLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['import/translatable-bundle'] =
+				TranslatableBundleLogFormatter::class;
 
-			global $wgJobClasses;
-			$wgJobClasses['RenderTranslationPageJob'] = RenderTranslationPageJob::class;
-			$wgJobClasses['NonPrioritizedRenderTranslationPageJob'] = RenderTranslationPageJob::class;
-			$wgJobClasses['MoveTranslatableBundleJob'] = MoveTranslatableBundleJob::class;
-			$wgJobClasses['DeleteTranslatableBundleJob'] = DeleteTranslatableBundleJob::class;
-			$wgJobClasses['UpdateTranslatablePageJob'] = UpdateTranslatablePageJob::class;
+			$newConfig[MainConfigNames::JobClasses]['RenderTranslationPageJob'] = RenderTranslationPageJob::class;
+			$newConfig[MainConfigNames::JobClasses]['NonPrioritizedRenderTranslationPageJob'] =
+				RenderTranslationPageJob::class;
+			$newConfig[MainConfigNames::JobClasses]['MoveTranslatableBundleJob'] = MoveTranslatableBundleJob::class;
+			$newConfig[MainConfigNames::JobClasses]['DeleteTranslatableBundleJob'] = DeleteTranslatableBundleJob::class;
+			$newConfig[MainConfigNames::JobClasses]['UpdateTranslatablePageJob'] = UpdateTranslatablePageJob::class;
 
 			// API modules
-			global $wgAPIModules;
-			$wgAPIModules['markfortranslation'] = [
+			$newConfig[MainConfigNames::APIModules]['markfortranslation'] = [
 				'class' => MarkForTranslationActionApi::class,
 				'services' => [
 					'Translate:TranslatablePageMarker',
 					'Translate:MessageGroupMetadata',
 				]
 			];
-			$wgAPIModules['discouragetranslation'] = [
+			$newConfig[MainConfigNames::APIModules]['discouragetranslation'] = [
 				'class' => DiscourageActionApi::class,
 				'services' => [
 					'JobQueueGroup'
@@ -236,15 +275,16 @@ class HookHandler implements
 			];
 
 			// Namespaces
-			global $wgNamespacesWithSubpages, $wgNamespaceProtection;
-			global $wgTranslateMessageNamespaces;
-
-			$wgNamespacesWithSubpages[NS_TRANSLATIONS] = true;
-			$wgNamespacesWithSubpages[NS_TRANSLATIONS_TALK] = true;
+			$newConfig[MainConfigNames::NamespacesWithSubpages][NS_TRANSLATIONS] = true;
+			$newConfig[MainConfigNames::NamespacesWithSubpages][NS_TRANSLATIONS_TALK] = true;
 
 			// Standard protection and register it for filtering
-			$wgNamespaceProtection[NS_TRANSLATIONS] = [ 'translate' ];
-			$wgTranslateMessageNamespaces[] = NS_TRANSLATIONS;
+			$newConfig[MainConfigNames::NamespaceProtection][NS_TRANSLATIONS] = [ 'translate' ];
+			// No merge strategy exists for this setting. Thus give the full value.
+			$newConfig[ConfigNames::MessageNamespaces] = array_merge(
+				$config->get( ConfigNames::MessageNamespaces ),
+				[ NS_TRANSLATIONS ]
+			);
 
 			/// Page translation hooks
 
@@ -327,11 +367,8 @@ class HookHandler implements
 			$hooks['LinksUpdateComplete'][] = Hooks::onLinksUpdateComplete( ... );
 		}
 
-		global $wgTranslateUseSandbox;
-		if ( $wgTranslateUseSandbox ) {
-			global $wgSpecialPages, $wgAvailableRights, $wgDefaultUserOptions;
-
-			$wgSpecialPages['ManageTranslatorSandbox'] = [
+		if ( $config->get( ConfigNames::UseSandbox ) ) {
+			$newConfig[MainConfigNames::SpecialPages]['ManageTranslatorSandbox'] = [
 				'class' => ManageTranslatorSandboxSpecialPage::class,
 				'services' => [
 					'Translate:TranslationStashReader',
@@ -347,7 +384,7 @@ class HookHandler implements
 					}
 				]
 			];
-			$wgSpecialPages['TranslationStash'] = [
+			$newConfig[MainConfigNames::SpecialPages]['TranslationStash'] = [
 				'class' => TranslationStashSpecialPage::class,
 				'services' => [
 					'LanguageNameUtils',
@@ -364,27 +401,27 @@ class HookHandler implements
 					}
 				]
 			];
-			$wgDefaultUserOptions['translate-sandbox'] = '';
+			$newConfig[MainConfigNames::DefaultUserOptions]['translate-sandbox'] = '';
 			// right-translate-sandboxmanage action-translate-sandboxmanage
-			$wgAvailableRights[] = 'translate-sandboxmanage';
+			$newConfig[MainConfigNames::AvailableRights][] = 'translate-sandboxmanage';
 
-			global $wgLogTypes, $wgLogActionsHandlers;
 			// log-name-translatorsandbox log-description-translatorsandbox
-			if ( !in_array( 'translatorsandbox', $wgLogTypes ) ) {
-				$wgLogTypes[] = 'translatorsandbox';
+			if ( !in_array( 'translatorsandbox', $config->get( MainConfigNames::LogTypes ) ) ) {
+				$newConfig[MainConfigNames::LogTypes][] = 'translatorsandbox';
 			}
 			// logentry-translatorsandbox-promoted logentry-translatorsandbox-rejected
-			$wgLogActionsHandlers['translatorsandbox/promoted'] = TranslateLogFormatter::class;
-			$wgLogActionsHandlers['translatorsandbox/rejected'] = TranslateLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['translatorsandbox/promoted'] =
+				TranslateLogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['translatorsandbox/rejected'] =
+				TranslateLogFormatter::class;
 
 			// This is no longer used for new entries since 2016.07.
 			// logentry-newusers-tsbpromoted
-			$wgLogActionsHandlers['newusers/tsbpromoted'] = LogFormatter::class;
+			$newConfig[MainConfigNames::LogActionsHandlers]['newusers/tsbpromoted'] = LogFormatter::class;
 
-			$wgJobClasses['TranslateSandboxEmailJob'] = TranslateSandboxEmailJob::class;
+			$newConfig[MainConfigNames::JobClasses]['TranslateSandboxEmailJob'] = TranslateSandboxEmailJob::class;
 
-			global $wgAPIModules;
-			$wgAPIModules['translationstash'] = [
+			$newConfig[MainConfigNames::APIModules]['translationstash'] = [
 				'class' => TranslationStashActionApi::class,
 				'services' => [
 					'DBLoadBalancerFactory',
@@ -392,7 +429,7 @@ class HookHandler implements
 					'Translate:MessageIndex'
 				]
 			];
-			$wgAPIModules['translatesandbox'] = [
+			$newConfig[MainConfigNames::APIModules]['translatesandbox'] = [
 				'class' => TranslatorSandboxActionApi::class,
 				'services' => [
 					'UserFactory',
@@ -414,26 +451,26 @@ class HookHandler implements
 			];
 		}
 
-		global $wgNamespaceRobotPolicies;
-		$wgNamespaceRobotPolicies[NS_TRANSLATIONS] = 'noindex';
+		$newConfig[MainConfigNames::NamespaceRobotPolicies][NS_TRANSLATIONS] = 'noindex';
 
 		// If no service has been configured, we use a built-in fallback.
-		global $wgTranslateTranslationDefaultService,
-			   $wgTranslateTranslationServices;
-		if ( $wgTranslateTranslationDefaultService === true ) {
-			$wgTranslateTranslationDefaultService = 'TTMServer';
-			if ( !isset( $wgTranslateTranslationServices['TTMServer'] ) ) {
-				$wgTranslateTranslationServices['TTMServer'] = [
+		if ( $config->get( ConfigNames::TranslationDefaultService ) === true ) {
+			$newConfig[ConfigNames::TranslationDefaultService] = 'TTMServer';
+
+			$translationServices = $config->get( ConfigNames::TranslationServices );
+			if ( !isset( $translationServices['TTMServer'] ) ) {
+				// No merge strategy exists for this setting. Thus give the full value.
+				$translationServices['TTMServer'] = [
 					'database' => false,
 					'cutoff' => 0.75,
 					'type' => 'ttmserver',
 					'public' => false,
 				];
+				$newConfig[ConfigNames::TranslationServices] = $translationServices;
 			}
 		}
 
-		global $wgTranslateEnableMessageGroupSubscription;
-		if ( $wgTranslateEnableMessageGroupSubscription ) {
+		if ( $config->get( ConfigNames::EnableMessageGroupSubscription ) ) {
 			if ( !ExtensionRegistry::getInstance()->isLoaded( 'Echo' ) ) {
 				throw new ConfigException(
 					'Translate: Message group subscriptions (TranslateEnableMessageGroupSubscription) are ' .
@@ -441,11 +478,11 @@ class HookHandler implements
 				);
 			}
 			MessageGroupSubscriptionHookHandler::registerHooks( $hooks );
-			$wgJobClasses['MessageGroupSubscriptionNotificationJob'] = MessageGroupSubscriptionNotificationJob::class;
+			$newConfig[MainConfigNames::JobClasses]['MessageGroupSubscriptionNotificationJob'] =
+				MessageGroupSubscriptionNotificationJob::class;
 		}
 
-		global $wgTranslateEnableEventLogging;
-		if ( $wgTranslateEnableEventLogging ) {
+		if ( $config->get( ConfigNames::EnableEventLogging ) ) {
 			if ( !ExtensionRegistry::getInstance()->isLoaded( 'EventLogging' ) ) {
 				throw new ConfigException(
 					'Translate: Event logging (TranslateEnableEventLogging) is ' .
@@ -454,10 +491,9 @@ class HookHandler implements
 			}
 		}
 
-		global $wgTranslateEnableLuaIntegration;
-		if ( $wgTranslateEnableLuaIntegration ) {
+		if ( $config->get( ConfigNames::EnableLuaIntegration ) ) {
 			if ( ExtensionRegistry::getInstance()->isLoaded( 'Scribunto' ) ) {
-				$hooks[ 'ScribuntoExternalLibraries' ][] = static function ( string $engine, array &$extraLibraries ) {
+				$hooks['ScribuntoExternalLibraries'][] = static function ( string $engine, array &$extraLibraries ) {
 					$scribuntoHookHandler = new ScribuntoHookHandler();
 					$scribuntoHookHandler->onScribuntoExternalLibraries( $engine, $extraLibraries );
 				};
@@ -469,23 +505,7 @@ class HookHandler implements
 			}
 		}
 
-		static::registerHookHandlers( $hooks );
-	}
-
-	private static function registerHookHandlers( array $hooks ): void {
-		if ( defined( 'MW_PHPUNIT_TEST' ) && MediaWikiServices::hasInstance() ) {
-			// When called from a test case's setUp() method,
-			// we can use HookContainer, but we cannot use SettingsBuilder.
-			$hookContainer = MediaWikiServices::getInstance()->getHookContainer();
-			foreach ( $hooks as $name => $handlers ) {
-				foreach ( $handlers as $h ) {
-					$hookContainer->register( $name, $h );
-				}
-			}
-		} else {
-			$settingsBuilder = SettingsBuilder::getInstance();
-			$settingsBuilder->registerHookHandlers( $hooks );
-		}
+		return [ 'config' => $newConfig, 'hooks' => $hooks ];
 	}
 
 	/**

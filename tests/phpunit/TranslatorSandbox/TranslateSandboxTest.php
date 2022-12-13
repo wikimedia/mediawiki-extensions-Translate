@@ -3,7 +3,6 @@ declare( strict_types = 1 );
 
 namespace MediaWiki\Extension\Translate\TranslatorSandbox;
 
-use MediaWiki\Extension\Translate\HookHandler;
 use MediaWiki\Extension\Translate\Services;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
@@ -27,8 +26,6 @@ class TranslateSandboxTest extends MediaWikiIntegrationTestCase {
 			'TranslateSandboxPromotedGroup' => 'translator',
 		] );
 		$this->translateSandbox = Services::getInstance()->getTranslateSandbox();
-		// Make sure the hooks are installed even if $wgTranslateUseSandbox is false.
-		HookHandler::setupTranslate();
 	}
 
 	private function assertLogTypesAreUnique() {
