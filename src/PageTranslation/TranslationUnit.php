@@ -89,18 +89,25 @@ class TranslationUnit {
 		return $this->text;
 	}
 
-	/** Returns the text with tvars replaces with placeholders */
+	/** Returns the text with tvars replaced with placeholders. */
 	public function getTextWithVariables(): string {
-		return $this->replaceVariablesWithNames( $this->text );
+		return strtr( $this->text, $this->getVariableNameReplacements( $this->text ) );
 	}
 
-	private function replaceVariablesWithNames( string $text ): string {
+	/** @return array{string, list<string>} Definition text and the names of its declared variables */
+	public function getDefinitionAndVariableNames(): array {
+		$replacements = $this->getVariableNameReplacements( $this->text );
+		return [ strtr( $this->text, $replacements ), array_values( array_unique( $replacements ) ) ];
+	}
+
+	/** @return array<string, string> */
+	private function getVariableNameReplacements( string $text ): array {
 		$variableReplacements = [];
 		foreach ( $this->loadVariables( $text ) as $variable ) {
 			$variableReplacements[$variable->getDefinition()] = $variable->getName();
 		}
 
-		return strtr( $text, $variableReplacements );
+		return $variableReplacements;
 	}
 
 	/** Returns unit text with variables replaced. */
@@ -120,7 +127,7 @@ class TranslationUnit {
 			return false;
 		}
 		$newText = $this->getTextWithVariables();
-		$oldText = $this->replaceVariablesWithNames( $this->oldText );
+		$oldText = strtr( $this->oldText, $this->getVariableNameReplacements( $this->oldText ) );
 		return $oldText === $newText;
 	}
 

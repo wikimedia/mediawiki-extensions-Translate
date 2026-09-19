@@ -67,6 +67,7 @@
 	"translate-export-group-too-large": "The chosen message group is too large. Choose a message group that has fewer than $1 {{PLURAL:$1|message|messages}} or contact translation admin for advice.",
 	"translate-checks-parameters": "The following {{PLURAL:$2|parameter is|parameters are}} not used:\n<strong>$1</strong>",
 	"translate-checks-parameters-unknown": "The following {{PLURAL:$2|parameter is|parameters are}} unknown:\n<strong>$1</strong>",
+	"translate-checks-page-variables": "The following {{PLURAL:$2|variable is|variables are}} not used:\n<strong>$1</strong>. Variables are replaced with other content when the page is shown, so usually they should be kept as they are.",
 	"translate-checks-balance": "There is an uneven amount of {{PLURAL:$2|parenthesis|parentheses}}:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links": "The following {{PLURAL:$2|link is|$2 links are}} problematic:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links-missing": "The following {{PLURAL:$2|link is|$2 links are}} missing:\n<strong><nowiki>$1</nowiki></strong>",

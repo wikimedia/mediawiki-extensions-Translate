@@ -1349,6 +1349,7 @@
 
 			this.validating = api.post( {
 				action: 'translationcheck',
+				formatversion: 2,
 				title: this.message.title,
 				translation: $textarea.val(),
 				uselang: mw.config.get( 'wgUserLanguage' )
@@ -1363,15 +1364,13 @@
 					return;
 				}
 
-				// Remove useless fuzzy notice if we have more details
-				translateEditor.removeNotices( noticeTypes.fuzzy );
+				if ( data.validation.blocksConfirmation !== false ) {
+					translateEditor.removeNotices( noticeTypes.fuzzy );
 
-				// Disable confirm translation button, since fuzzy translations
-				// cannot be confirmed. The check for dirty state can be removed
-				// to prevent translations with notices.
-				if ( !translateEditor.dirty ) {
-					translateEditor.$editor.find( '.tux-editor-save-button' )
-						.prop( 'disabled', true );
+					if ( !translateEditor.dirty ) {
+						translateEditor.$editor.find( '.tux-editor-save-button' )
+							.prop( 'disabled', true );
+					}
 				}
 
 				// Don't allow users to save if there are errors but allow admins to save

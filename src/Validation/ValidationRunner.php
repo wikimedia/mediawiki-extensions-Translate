@@ -73,6 +73,9 @@ class ValidationRunner {
 
 	/**
 	 * Add a validator for this group.
+	 *
+	 * Set 'fuzzy' to false so that issues from the validator are shown to the
+	 * translator but do not mark the translation as outdated.
 	 * @throws InvalidArgumentException
 	 */
 	public function addValidator( array $validatorConfig ): void {
@@ -107,6 +110,7 @@ class ValidationRunner {
 			'instance' => $validator,
 			'insertable' => $isInsertable,
 			'enforce' => $validatorConfig['enforce'] ?? false,
+			'fuzzy' => $validatorConfig['fuzzy'] ?? true,
 			'include' => $validatorConfig['include'] ?? false,
 			'exclude' => $validatorConfig['exclude'] ?? false
 		];
@@ -168,7 +172,12 @@ class ValidationRunner {
 		return new ValidationResult( $errors, $warnings );
 	}
 
-	/** Validate a message, and return as soon as any validation fails. */
+	/**
+	 * Validate a message, and return as soon as any validation fails.
+	 *
+	 * This is used to decide whether a translation should be marked as outdated,
+	 * so validators configured with 'fuzzy' set to false are skipped.
+	 */
 	public function quickValidate(
 		Message $message,
 		string $code,
@@ -178,6 +187,10 @@ class ValidationRunner {
 		$warnings = new ValidationIssues();
 
 		foreach ( $this->validators as $validator ) {
+			if ( !$validator['fuzzy'] ) {
+				continue;
+			}
+
 			$this->runValidation(
 				$validator,
 				$message,

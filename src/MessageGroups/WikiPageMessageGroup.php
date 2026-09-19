@@ -14,6 +14,7 @@ use MediaWiki\Content\TextContent;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\Extension\Translate\PageTranslation\Hooks;
 use MediaWiki\Extension\Translate\PageTranslation\TranslatablePageInsertablesSuggester;
+use MediaWiki\Extension\Translate\PageTranslation\TranslatablePageVariableValidator;
 use MediaWiki\Extension\Translate\Services;
 use MediaWiki\Extension\Translate\TranslatorInterface\Insertable\InsertablesSuggester;
 use MediaWiki\Extension\Translate\Validation\ValidationRunner;
@@ -65,6 +66,8 @@ class WikiPageMessageGroup extends MessageGroupOld {
 	 * @var array|null
 	 */
 	protected $definitions = null;
+	/** @var string[][]|null Names of the variables defined in each unit, keyed like the definitions */
+	private ?array $variableNames = null;
 
 	/** @return string[] */
 	public function getDefinitions() {
@@ -77,15 +80,37 @@ class WikiPageMessageGroup extends MessageGroupOld {
 		$store = Services::getInstance()->getTranslationUnitStoreFactory()->getReaderForTitle( $title );
 
 		$defs = [];
+		$variableNames = [];
 
 		foreach ( $store->getUnits() as $key => $section ) {
-			$defs[$key] = $section->getTextWithVariables();
+			[ $defs[$key], $names ] = $section->getDefinitionAndVariableNames();
+			if ( $names ) {
+				$variableNames[$key] = $names;
+			}
 		}
 
-		$groupKeys = $this->makeGroupKeys( array_keys( $defs ) );
-		$this->definitions = array_combine( $groupKeys, array_values( $defs ) );
+		$this->definitions = array_combine( $this->makeGroupKeys( array_keys( $defs ) ), array_values( $defs ) );
+		$this->variableNames = array_combine(
+			$this->makeGroupKeys( array_keys( $variableNames ) ),
+			array_values( $variableNames )
+		);
 
 		return $this->definitions;
+	}
+
+	/**
+	 * Returns the names of the variables declared with <tvar> in the given unit,
+	 * including the "$" prefix.
+	 * @param string $key Message key
+	 * @return string[]
+	 */
+	public function getUnitVariableNames( string $key ): array {
+		$this->getDefinitions();
+		return $this->variableNames[$this->normalizeDefinitionKey( $key )] ?? [];
+	}
+
+	private function normalizeDefinitionKey( string $key ): string {
+		return Title::newFromText( $key )?->getPrefixedDBkey() ?? $key;
 	}
 
 	/**
@@ -120,6 +145,7 @@ class WikiPageMessageGroup extends MessageGroupOld {
 	 */
 	public function clearCaches() {
 		$this->definitions = null;
+		$this->variableNames = null;
 	}
 
 	/** @inheritDoc */
@@ -143,13 +169,7 @@ class WikiPageMessageGroup extends MessageGroupOld {
 	public function getMessage( $key, $code, $flags = IDBAccessObject::READ_LATEST ) {
 		if ( $this->isSourceLanguage( $code ) ) {
 			$stuff = $this->load( $code );
-
-			$title = Title::newFromText( $key );
-			if ( $title ) {
-				$key = $title->getPrefixedDBkey();
-			}
-
-			return $stuff[$key] ?? null;
+			return $stuff[$this->normalizeDefinitionKey( $key )] ?? null;
 		}
 
 		$title = Title::makeTitleSafe( $this->getNamespace(), "$key/$code" );
@@ -178,7 +198,14 @@ class WikiPageMessageGroup extends MessageGroupOld {
 		$validator->setValidators( [
 			[ 'id' => 'MediaWikiPlural' ],
 			[ 'id' => 'MediaWikiGender' ],
-			[ 'id' => 'BraceBalance' ]
+			[ 'id' => 'BraceBalance' ],
+			[
+				'class' => TranslatablePageVariableValidator::class,
+				'params' => $this,
+				// Some languages have to replace a variable with its value, so only
+				// warn the translator and do not mark the translation as outdated.
+				'fuzzy' => false,
+			],
 		] );
 
 		return $validator;

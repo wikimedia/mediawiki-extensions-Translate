@@ -133,6 +133,26 @@ class ValidationRunnerTest extends MediaWikiIntegrationTestCase {
 		);
 	}
 
+	public function testQuickValidateSkipsNonFuzzyValidators() {
+		$group = MessageGroups::getGroup( 'test-group' );
+		$collection = $group->initCollection( 'en-gb' );
+		$collection->loadTranslations();
+
+		$msgValidator = new ValidationRunner( 'test-group' );
+		$msgValidator->setValidators( [
+			[ 'class' => AnotherMockTranslateValidator::class, 'fuzzy' => false ],
+		] );
+
+		$this->assertTrue(
+			$msgValidator->validateMessage( $collection['translated'], 'en-gb' )->hasWarnings(),
+			'warnings from the validator are shown to the translator.'
+		);
+		$this->assertFalse(
+			$msgValidator->quickValidate( $collection['translated'], 'en-gb' )->hasIssues(),
+			'the validator is skipped when deciding whether the translation is outdated.'
+		);
+	}
+
 	public function testDescriptiveMessage() {
 		$group = MessageGroups::getGroup( 'test-group' );
 		$collection = $group->initCollection( 'en-gb' );

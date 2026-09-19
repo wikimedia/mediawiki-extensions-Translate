@@ -21,41 +21,38 @@ class CheckTranslationActionApi extends ApiBase {
 		$handle = new MessageHandle( $title );
 		$translation = $params[ 'translation' ];
 
-		$validationResult = $this->validateTranslation( $handle, $translation );
-
-		$validationOutput = [ 'errors' => [], 'warnings' => [] ];
-		if ( $validationResult ) {
-			$validationOutput['errors'] =
-				$validationResult->getDescriptiveErrors( $this->getContext() );
-			$validationOutput['warnings'] =
-				$validationResult->getDescriptiveWarnings( $this->getContext() );
-		}
-
-		$this->getResult()->addValue( null, 'validation', $validationOutput );
+		$this->getResult()->addValue( null, 'validation', $this->validateTranslation( $handle, $translation ) );
 	}
 
-	private function validateTranslation( MessageHandle $handle, string $translation ): ?ValidationResult {
+	private function validateTranslation( MessageHandle $handle, string $translation ): array {
+		$emptyResult = [ 'errors' => [], 'warnings' => [], 'blocksConfirmation' => false ];
 		if ( $handle->isDoc() || !$handle->isValid() ) {
-			return null;
+			return $emptyResult;
 		}
 
 		$messageValidator = $handle->getGroup()->getValidator();
 		if ( !$messageValidator ) {
-			return null;
+			return $emptyResult;
 		}
 
 		$definition = $this->getDefinition( $handle );
 		if ( $definition === null ) {
 			// Very unlikely to happen since the handle is already found to be valid
-			return null;
+			return $emptyResult;
 		}
 
 		$message = new FatMessage( $handle->getKey(), $definition );
 		$message->setTranslation( $translation );
 
-		$validationResult = $messageValidator->validateMessage( $message, $handle->getCode() );
-
-		return $validationResult;
+		$language = $handle->getCode();
+		$result = $messageValidator->validateMessage( $message, $language );
+		return [
+			'errors' => $result->getDescriptiveErrors( $this->getContext() ),
+			'warnings' => $result->getDescriptiveWarnings( $this->getContext() ),
+			'blocksConfirmation' => $result->hasErrors() || (
+				$result->hasWarnings() && $messageValidator->quickValidate( $message, $language )->hasIssues()
+			),
+		];
 	}
 
 	private function getDefinition( MessageHandle $handle ): ?string {

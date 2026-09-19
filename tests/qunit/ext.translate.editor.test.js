@@ -1,5 +1,5 @@
 /*!
- * Tests for access keys in ext.translate.editor.
+ * Tests for ext.translate.editor.
  *
  * @license GPL-2.0-or-later
  */
@@ -73,5 +73,26 @@
 		editor.hideDocumentationEditor();
 		assert.deepEqual( getSaveAccessKeyOwners( editor.$editor ), [],
 			'Closing the documentation editor does not add access keys to a hidden editor' );
+	} );
+
+	QUnit.test( 'Advisory warnings allow confirming an outdated translation', function ( assert ) {
+		const editor = this.editor;
+		editor.message.properties = { status: 'fuzzy' };
+		editor.dirty = false;
+		editor.$editor.append( $( '<div>' ).addClass( 'tux-notice' ) );
+		editor.addNotice( 'Outdated translation', 'fuzzy' );
+		const $saveButton = editor.$editor.find( '.tux-editor-save-button' );
+		editor.makeSaveButtonContextSensitive( $saveButton );
+		const post = this.sandbox.stub( mw.Api.prototype, 'post' );
+
+		for ( const blocksConfirmation of [ false, true ] ) {
+			const response = $.Deferred();
+			post.returns( response.promise() );
+			editor.validateTranslation();
+			response.resolve( { validation: { errors: [], warnings: [ 'Validation warning' ], blocksConfirmation } } );
+			assert.strictEqual( $saveButton.prop( 'disabled' ), blocksConfirmation );
+			assert.strictEqual( editor.$editor.find( '.tux-notice-message.warning' ).text(), 'Validation warning' );
+			assert.strictEqual( editor.$editor.find( '.tux-notice-message.fuzzy' ).length, blocksConfirmation ? 0 : 1 );
+		}
 	} );
 }() );

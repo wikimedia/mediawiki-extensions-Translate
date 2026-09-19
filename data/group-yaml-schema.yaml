@@ -88,6 +88,9 @@ root:
             _description: Custom validator class. Required if "id" is not specified
           enforce:
             _type: boolean
+          fuzzy:
+            _type: boolean
+            _description: Whether issues found by this validator mark the translation as outdated. Defaults to true
           insertable:
             _type: boolean
           params:
