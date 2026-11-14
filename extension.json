@@ -1368,12 +1368,14 @@
 		"scripts": [
 			"tests/qunit/ext.translate.editor.test.js",
 			"tests/qunit/ext.translate.parsers.test.js",
-			"tests/qunit/ext.translate.special.pagemigration.test.js"
+			"tests/qunit/ext.translate.special.pagemigration.test.js",
+			"tests/qunit/ext.translate.statsbar.test.js"
 		],
 		"dependencies": [
 			"ext.translate.editor",
 			"ext.translate.parsers",
-			"ext.translate.special.pagemigration"
+			"ext.translate.special.pagemigration",
+			"ext.translate.statsbar"
 		]
 	},
 	"config": {

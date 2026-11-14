@@ -30,6 +30,12 @@
 
 	LanguageStatsBar.prototype = {
 		init: function () {
+			// Dynamic groups like !recent have no statistics, so the bar would always
+			// show 0%. See MessageGroups::isDynamic().
+			if ( String( this.group ).startsWith( '!' ) ) {
+				return;
+			}
+
 			this.loadStats().done( this.render.bind( this ) );
 		},
 
