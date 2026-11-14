@@ -45,15 +45,31 @@ class ClearGroupSyncCacheMaintenanceScript extends BaseMaintenanceScript {
 		$groupSyncCache = Services::getInstance()->getGroupSynchronizationCache();
 
 		if ( $groupId ) {
-			$this->clearGroupFromSync( $groupSyncCache, $groupId );
-			$this->output( "Ended synchronization for group: $groupId\n" );
+			$isInSync = $groupSyncCache->isGroupBeingProcessed( $groupId );
+			$isInReview = $groupSyncCache->isGroupInReview( $groupId );
+			if ( !$isInSync && !$isInReview ) {
+				$this->fatalError( "$groupId is currently not being processed or in review" );
+			}
+
+			if ( $isInSync ) {
+				$this->clearGroupFromSync( $groupSyncCache, $groupId );
+			}
+
+			if ( $isInReview ) {
+				$this->clearGroupFromReview( $groupSyncCache, $groupId );
+			}
 		} elseif ( $all ) {
 			// Remove all groups
 			$groupsInSync = $groupSyncCache->getGroupsInSync();
 			$this->output( 'Found ' . count( $groupsInSync ) . " groups in sync.\n" );
 			foreach ( $groupsInSync as $groupId ) {
 				$this->clearGroupFromSync( $groupSyncCache, $groupId );
-				$this->output( "Ended synchronization for group: $groupId\n" );
+			}
+
+			$groupsInReview = $groupSyncCache->getGroupsInReview();
+			$this->output( 'Found ' . count( $groupsInReview ) . " groups in review.\n" );
+			foreach ( $groupsInReview as $groupId ) {
+				$this->clearGroupFromReview( $groupSyncCache, $groupId );
 			}
 		}
 	}
@@ -74,10 +90,12 @@ class ClearGroupSyncCacheMaintenanceScript extends BaseMaintenanceScript {
 	}
 
 	private function clearGroupFromSync( GroupSynchronizationCache $groupSyncCache, string $groupId ): void {
-		if ( !$groupSyncCache->isGroupBeingProcessed( $groupId ) ) {
-			$this->fatalError( "$groupId is currently not being processed" );
-		}
-
 		$groupSyncCache->forceEndSync( $groupId );
+		$this->output( "Ended synchronization for group: $groupId\n" );
+	}
+
+	private function clearGroupFromReview( GroupSynchronizationCache $groupSyncCache, string $groupId ): void {
+		$groupSyncCache->markGroupAsReviewed( $groupId );
+		$this->output( "Removed group from review: $groupId\n" );
 	}
 }
