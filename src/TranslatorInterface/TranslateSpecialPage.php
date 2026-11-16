@@ -4,6 +4,9 @@ declare( strict_types = 1 );
 namespace MediaWiki\Extension\Translate\TranslatorInterface;
 
 use MediaWiki\Config\Config;
+use MediaWiki\Extension\ConfirmEdit\CaptchaTriggers;
+use MediaWiki\Extension\ConfirmEdit\hCaptcha\HCaptcha;
+use MediaWiki\Extension\ConfirmEdit\Services\CaptchaFactory;
 use MediaWiki\Extension\Translate\HookRunner;
 use MediaWiki\Extension\Translate\LogNames;
 use MediaWiki\Extension\Translate\MessageGroupProcessing\MessageGroups;
@@ -39,7 +42,8 @@ class TranslateSpecialPage extends SpecialPage {
 		private readonly LanguageFactory $languageFactory,
 		private readonly LanguageNameUtils $languageNameUtils,
 		private readonly HookRunner $hookRunner,
-		Config $config
+		Config $config,
+		private readonly ?CaptchaFactory $captchaFactory
 	) {
 		parent::__construct( 'Translate' );
 		$this->logger = LoggerFactory::getInstance( LogNames::MAIN );
@@ -79,6 +83,7 @@ class TranslateSpecialPage extends SpecialPage {
 		$out->addJsConfigVars( [
 			'wgTranslateEnableMessageGroupSubscription' => $this->isMessageGroupSubscriptionEnabled
 		] );
+		$out->addJsConfigVars( $this->getCaptchaConfigVars() );
 
 		$out->addHTML( Html::openElement( 'div', [
 			// FIXME: Temporary hack. Add better support for dark mode.
@@ -95,6 +100,37 @@ class TranslateSpecialPage extends SpecialPage {
 			$out->addHTML( $output );
 		}
 		$out->addHTML( Html::closeElement( 'div' ) );
+	}
+
+	/** ConfirmEdit sets these only on editable pages, but the editor needs them to get a token before saving. */
+	private function getCaptchaConfigVars(): array {
+		if ( $this->captchaFactory === null ) {
+			return [];
+		}
+
+		$captcha = $this->captchaFactory->getGlobalInstance( CaptchaTriggers::EDIT );
+		if ( $captcha->canSkipCaptcha( $this->getUser() ) ) {
+			return [];
+		}
+
+		// Per SimpleCaptcha::shouldCheck(), EDIT covers new and existing pages, CREATE only new ones.
+		if ( $captcha->triggersCaptcha( CaptchaTriggers::EDIT ) ) {
+			$action = CaptchaTriggers::EDIT;
+		} elseif ( $captcha->triggersCaptcha( CaptchaTriggers::CREATE ) ) {
+			$action = CaptchaTriggers::CREATE;
+		} else {
+			return [];
+		}
+
+		$captcha = $this->captchaFactory->getGlobalInstance( $action );
+		if ( !$captcha instanceof HCaptcha ) {
+			return [];
+		}
+
+		return [
+			'wgConfirmEditCaptchaNeededForGenericEdit' => 'hcaptcha',
+			'wgConfirmEditHCaptchaSiteKey' => $captcha->getSiteKeyForAction(),
+		];
 	}
 
 	private function setup( ?string $parameters ): void {

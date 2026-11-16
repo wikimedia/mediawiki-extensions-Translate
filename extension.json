@@ -302,6 +302,9 @@
 				"LanguageNameUtils",
 				"Translate:HookRunner",
 				"MainConfig"
+			],
+			"optional_services": [
+				"ConfirmEditCaptchaFactory"
 			]
 		},
 		"Translations": {

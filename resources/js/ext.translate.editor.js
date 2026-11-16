@@ -76,6 +76,10 @@
 		this.delayValidation = delayer();
 		this.validating = null;
 		this.captchaWidget = null;
+		// Resolves when captchaWidget can give a token; null if there is no widget.
+		this.captchaReady = null;
+		// Where hCaptcha renders once the user types; null if no CAPTCHA is needed.
+		this.$captchaContainer = null;
 		this.captchaPending = false;
 	}
 
@@ -233,15 +237,22 @@
 
 			// Get the CAPTCHA data before the editor moves to the next message.
 			// A hidden editor cannot show a CAPTCHA challenge.
-			if ( this.captchaWidget && !captchaData ) {
+			const captchaReady = !captchaData && this.loadCaptcha();
+			if ( captchaReady ) {
 				if ( this.captchaPending ) {
 					return;
 				}
 				this.captchaPending = true;
 				this.saving = true;
 				this.markSaving();
-				this.captchaWidget.getCaptchaDataForSubmission().then( function ( data ) {
+				captchaReady.then( function () {
+					return translateEditor.captchaWidget.getCaptchaDataForSubmission();
+				} ).then( function ( data ) {
 					translateEditor.captchaPending = false;
+					// hide() kept the widget while the token was pending.
+					if ( !translateEditor.$editTrigger.hasClass( 'open' ) ) {
+						translateEditor.removeCaptcha();
+					}
 					translateEditor.save( data );
 				}, this.onCaptchaError.bind( this ) );
 				return;
@@ -419,13 +430,12 @@
 
 			mw.loader.using( 'ext.confirmEdit.CaptchaWidget' ).then( function () {
 				if ( !translateEditor.captchaWidget ) {
-					var $captchaContainer = $( '<div>' ).addClass( 'tux-editor-captcha' );
-					translateEditor.$editor.find( '.tux-notices-block' ).after( $captchaContainer );
-					translateEditor.captchaWidget = new mw.libs.confirmEdit.CaptchaWidget( {
-						container: $captchaContainer[ 0 ],
-						interfaceName: 'translate',
-						showLoadingIndicator: true
-					} );
+					// show() may have added a container already.
+					translateEditor.createCaptchaWidget(
+						translateEditor.$captchaContainer || translateEditor.addCaptchaContainer()
+					);
+					// The Publish button stays disabled until the widget has rendered.
+					translateEditor.captchaReady = Promise.resolve();
 				}
 				return translateEditor.captchaWidget.updateForFailure( captcha );
 			} ).then( function ( shouldResubmit ) {
@@ -464,13 +474,90 @@
 		 */
 		onCaptchaError: function ( error ) {
 			this.captchaPending = false;
-			// An unrendered widget can never give a token, so drop it and let the next save retry.
-			if ( this.captchaWidget && !this.captchaWidget.captchaRendered ) {
-				this.removeCaptcha();
-			}
+			// Reusing hCaptcha after a closed or expired challenge can hang execute() (T425929).
+			// show() prepares a new widget.
+			this.removeCaptcha();
 			this.onSaveFail( [
 				error instanceof Error ? mw.html.escape( error.message ) : mw.msg( 'tux-save-unknown-error' )
 			] );
+		},
+
+		/**
+		 * Create the CAPTCHA widget for this editor.
+		 *
+		 * @private
+		 * @param {jQuery} $container Element in the editor to render the widget in
+		 * @param {string} [type] CAPTCHA type, if known before a failed save
+		 */
+		createCaptchaWidget: function ( $container, type ) {
+			$container.addClass( 'tux-editor-captcha' );
+			this.captchaWidget = new mw.libs.confirmEdit.CaptchaWidget( {
+				container: $container[ 0 ],
+				type: type,
+				interfaceName: 'translate',
+				// The spinner moves the layout, so use it only after a failed save, when the layout changes anyway.
+				showLoadingIndicator: !type
+			} );
+		},
+
+		/**
+		 * Get hCaptcha ready when the editor opens, so that the first save already has a token.
+		 *
+		 * @private
+		 */
+		prepareCaptcha: function () {
+			if (
+				this.captchaWidget ||
+				mw.config.get( 'wgConfirmEditCaptchaNeededForGenericEdit' ) !== 'hcaptcha'
+			) {
+				return;
+			}
+
+			this.addCaptchaContainer();
+			// Like ConfirmEdit, render only once the user types, to send fewer requests to hCaptcha.
+			this.$editor.find( '.tux-textarea-translation' )
+				.one( 'input.translateCaptcha', this.loadCaptcha.bind( this ) );
+		},
+
+		/**
+		 * Add an empty CAPTCHA container below the buttons.
+		 *
+		 * @private
+		 * @return {jQuery}
+		 */
+		addCaptchaContainer: function () {
+			// A row, like the shortcut hint, so that both line up with the buttons.
+			this.$captchaContainer = $( '<div>' ).addClass( 'row' );
+			// Below the buttons, so that the textarea does not move while the user types.
+			this.$editor.find( '.tux-editor-control-buttons' ).parent().after( this.$captchaContainer );
+			return this.$captchaContainer;
+		},
+
+		/**
+		 * Render hCaptcha in the container from prepareCaptcha(), if not done yet.
+		 *
+		 * @private
+		 * @return {Promise|null} Resolves when the widget can give a token; null if no CAPTCHA is needed
+		 */
+		loadCaptcha: function () {
+			if ( this.captchaReady || !this.$captchaContainer ) {
+				return this.captchaReady;
+			}
+
+			const translateEditor = this;
+			const $container = this.$captchaContainer;
+			const ready = mw.loader.using( 'ext.confirmEdit.CaptchaWidget' ).then( function () {
+				translateEditor.createCaptchaWidget( $container, 'hcaptcha' );
+				return translateEditor.captchaWidget.renderCaptcha();
+			} );
+			this.captchaReady = ready;
+			ready.then( null, function () {
+				// Saves then fall back to the CAPTCHA shown after a failed save.
+				if ( translateEditor.captchaReady === ready ) {
+					translateEditor.removeCaptcha();
+				}
+			} );
+			return ready;
 		},
 
 		/**
@@ -479,8 +566,20 @@
 		 * @private
 		 */
 		removeCaptcha: function () {
-			this.$editor.find( '.tux-editor-captcha' ).remove();
+			// Removing only the DOM leaves the widget in hCaptcha.
+			if ( this.captchaWidget && this.captchaWidget.hCaptchaWidgetId && window.hcaptcha ) {
+				try {
+					window.hcaptcha.remove( this.captchaWidget.hCaptchaWidgetId );
+				} catch ( e ) {
+					// The widget is already gone.
+				}
+			}
+			// The container from prepareCaptcha() gets the class only when hCaptcha renders.
+			this.$editor.find( '.tux-editor-captcha' ).add( this.$captchaContainer ).remove();
+			this.$editor.find( '.tux-textarea-translation' ).off( 'input.translateCaptcha' );
 			this.captchaWidget = null;
+			this.captchaReady = null;
+			this.$captchaContainer = null;
 		},
 
 		/**
@@ -501,7 +600,6 @@
 		 */
 		onSaveSuccess: function () {
 			this.markTranslated();
-			this.removeCaptcha();
 			this.$editTrigger.find( '.tux-list-translation' )
 				.text( this.message.translation );
 			this.saving = false;
@@ -1533,10 +1631,11 @@
 			if ( !this.$editor ) {
 				this.init();
 			}
+			this.prepareCaptcha();
 
 			var $textarea = this.$editor.find( '.editcolumn textarea' );
-			// Hide all other open editors in the page
-			$( '.tux-message.open' ).each( function () {
+			// Hide all other open editors in the page. Hiding this one would remove its CAPTCHA.
+			$( '.tux-message.open' ).not( this.$editTrigger ).each( function () {
 				$( this ).data( 'translateeditor' ).hide();
 			} );
 
@@ -1589,6 +1688,11 @@
 
 			if ( this.$editor ) {
 				this.$editor.addClass( 'hide' );
+				// Keeps only one hCaptcha iframe on the page; show() prepares a new one.
+				// A removed widget may never give the pending token, so keep it until then.
+				if ( !this.captchaPending ) {
+					this.removeCaptcha();
+				}
 
 				// Remove access keys to avoid duplicates in DOM (T306141)
 				this.$editor.find(
