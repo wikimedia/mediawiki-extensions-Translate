@@ -114,6 +114,19 @@
 						mw.hook( 'wikipage.content' ).fire( $messageDesc );
 						translateEditor.hideDocumentationEditor();
 					} );
+				} else if ( response.edit.captcha ) {
+					// The edit page can show every CAPTCHA type. A new tab keeps the text in the textarea.
+					const $editLink = $( '<a>' ).attr( {
+						href: mw.translate.getDocumentationEditURL(
+							translateEditor.message.title.replace( /\/[a-z-]+$/, '' )
+						),
+						target: '_blank'
+					} );
+					// Stays until closed, so that the user has time to use the link.
+					mw.notify(
+						mw.message( 'tux-editor-doc-editor-captcha', $editLink ).parseDom(),
+						{ type: 'error', autoHide: false }
+					);
 				} else {
 					mw.notify( 'Error saving message documentation' );
 					mw.log( 'Error saving documentation', response );

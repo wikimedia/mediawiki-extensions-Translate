@@ -414,6 +414,7 @@
 	"tux-editor-doc-editor-placeholder": "Message documentation",
 	"tux-editor-doc-editor-save": "Publish documentation",
 	"tux-editor-doc-editor-cancel": "Cancel",
+	"tux-editor-doc-editor-captcha": "Publishing the documentation needs a security check. [$1 Edit the documentation page] to publish it.",
 	"tux-messagetable-more-messages": "$1 more {{PLURAL:$1|message|messages}}",
 	"tux-messagetable-loading-messages": "Loading {{PLURAL:$1|message|messages}}...",
 	"tux-message-filter-placeholder": "Filter list",

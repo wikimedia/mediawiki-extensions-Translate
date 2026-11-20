@@ -927,6 +927,7 @@
 				"tux-editor-confirm-button-label",
 				"tux-editor-discard-changes-button-label",
 				"tux-editor-doc-editor-cancel",
+				"tux-editor-doc-editor-captcha",
 				"tux-editor-doc-editor-placeholder",
 				"tux-editor-doc-editor-save",
 				"tux-editor-edit-desc",

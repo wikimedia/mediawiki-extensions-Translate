@@ -458,6 +458,7 @@
 	"tux-editor-doc-editor-placeholder": "A placeholder that appears in the message documentation editor.\n{{Identical|Message documentation}}",
 	"tux-editor-doc-editor-save": "A button that saves the documentation string.",
 	"tux-editor-doc-editor-cancel": "A Cancel button that doesn't save the documentation string.\n{{Identical|Cancel}}",
+	"tux-editor-doc-editor-captcha": "Error shown when saving message documentation from the translation editor needs a CAPTCHA.\n\nParameters:\n* $1 - URL of the edit page of the documentation page. The link opens in a new tab.",
 	"tux-messagetable-more-messages": "Text showing number of messages to be loaded in translation message table\n* $1 - number of messages",
 	"tux-messagetable-loading-messages": "A progress text saying messages are being loaded\n* $1 - number of messages",
 	"tux-message-filter-placeholder": "'''\"Filter\" describes an action, so the message means \"Filter the list\", and not \"List of filters\".'''\n\nPlaceholder text for the message table filter search box.",
