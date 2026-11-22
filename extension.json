@@ -312,7 +312,7 @@
 			"services": [
 				"ContentLanguage",
 				"LanguageNameUtils",
-				"SearchEngineFactory"
+				"Translate:EntitySearch"
 			]
 		},
 		"TranslationStats": {

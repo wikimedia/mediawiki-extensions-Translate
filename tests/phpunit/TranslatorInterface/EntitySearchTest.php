@@ -156,6 +156,7 @@ class EntitySearchTest extends MediaWikiIntegrationTestCase {
 			9:prefix-1
 			9:prefix-2
 			9:prefix-3
+			0:Foo:Bar
 			EOF;
 		$data = explode( "\n", $data );
 		$stub = $this->createStub( MessageIndex::class );
@@ -246,6 +247,89 @@ class EntitySearchTest extends MediaWikiIntegrationTestCase {
 					'count' => 1,
 				],
 			]
+		];
+	}
+
+	/** @dataProvider provideTestPrefixMatch */
+	public function testPrefixMatch( string $query, int $limit, int $offset, array $expected ): void {
+		$mediaWikiServices = $this->getServiceContainer();
+		$entitySearch = new EntitySearch(
+			new WANObjectCache( [ 'cache' => new HashBagOStuff() ] ),
+			$mediaWikiServices->getCollationFactory()->makeCollation( 'uca-default-u-kn' ),
+			$this->createStub( MessageGroups::class ),
+			$mediaWikiServices->getNamespaceInfo(),
+			$this->getMessageIndexStub(),
+			$mediaWikiServices->getTitleParser(),
+			$mediaWikiServices->getTitleFormatter()
+		);
+
+		$this->assertSame( $expected, $entitySearch->prefixMatch( $query, $limit, $offset ) );
+	}
+
+	public static function provideTestPrefixMatch(): Generator {
+		yield 'without namespace prefix' => [
+			'prefix',
+			10,
+			0,
+			[
+				'MediaWiki talk:Prefix-1',
+				'MediaWiki talk:Prefix-2',
+				'MediaWiki talk:Prefix-3',
+				'MediaWiki:Prefix',
+			]
+		];
+
+		yield 'with namespace prefix' => [
+			'MediaWiki:pre',
+			10,
+			0,
+			[
+				'MediaWiki:Prefix',
+			]
+		];
+
+		yield 'with underscore namespace prefix' => [
+			'MediaWiki_talk:pre',
+			10,
+			0,
+			[
+				'MediaWiki talk:Prefix-1',
+				'MediaWiki talk:Prefix-2',
+				'MediaWiki talk:Prefix-3',
+			]
+		];
+
+		yield 'limit and offset' => [
+			'prefix',
+			2,
+			1,
+			[
+				'MediaWiki talk:Prefix-2',
+				'MediaWiki talk:Prefix-3',
+			]
+		];
+
+		yield 'non-namespace colon in NS_MAIN' => [
+			'Foo:B',
+			10,
+			0,
+			[
+				'Foo:Bar',
+			]
+		];
+
+		yield 'non-matching namespace' => [
+			'User:Hel',
+			10,
+			0,
+			[]
+		];
+
+		yield 'empty query' => [
+			'',
+			10,
+			0,
+			[]
 		];
 	}
 }

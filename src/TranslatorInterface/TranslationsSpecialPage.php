@@ -12,7 +12,6 @@ use MediaWiki\Language\LanguageNameUtils;
 use MediaWiki\Message\Message;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\SlotRecord;
-use MediaWiki\Search\SearchEngineFactory;
 use MediaWiki\SpecialPage\IncludableSpecialPage;
 use MediaWiki\Title\Title;
 use MediaWiki\Utils\MWTimestamp;
@@ -33,7 +32,7 @@ class TranslationsSpecialPage extends IncludableSpecialPage {
 	public function __construct(
 		private readonly Language $contentLanguage,
 		private readonly LanguageNameUtils $languageNameUtils,
-		private readonly SearchEngineFactory $searchEngineFactory,
+		private readonly EntitySearch $entitySearch,
 	) {
 		parent::__construct( 'Translations' );
 	}
@@ -49,7 +48,7 @@ class TranslationsSpecialPage extends IncludableSpecialPage {
 
 	/** @inheritDoc */
 	public function prefixSearchSubpages( $search, $limit, $offset ) {
-		return $this->prefixSearchString( $search, $limit, $offset, $this->searchEngineFactory );
+		return $this->entitySearch->prefixMatch( $search, $limit, $offset );
 	}
 
 	/**

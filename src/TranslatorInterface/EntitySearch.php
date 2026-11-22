@@ -205,6 +205,52 @@ class EntitySearch {
 		return array_column( $matches, 0 );
 	}
 
+	/**
+	 * Match messages by prefix.
+	 *
+	 * @return string[]
+	 */
+	public function prefixMatch( string $query, int $limit, int $offset ): array {
+		if ( $query === '' || $limit <= 0 ) {
+			return [];
+		}
+
+		$haystack = $this->getMessagesHaystack();
+		$rowDelimiter = self::ROW_DELIMITER;
+		$anything = "[^$rowDelimiter]";
+
+		try {
+			$parsed = $this->titleParser->parseTitle( $query . 'x' );
+			$ns = $parsed->getNamespace();
+			$text = substr( $parsed->getText(), 0, -1 ); // drop the appended 'x'
+			$hasNamespace = $ns !== NS_MAIN;
+			$prefix = $hasNamespace
+				? $this->namespaceInfo->getCanonicalName( $ns ) . ":$text"
+				: $text;
+		} catch ( MalformedTitleException ) {
+			$hasNamespace = false;
+			$prefix = strtr( $query, [ '_' => ' ' ] );
+		}
+		$prefix = preg_quote( $prefix, '/' );
+
+		$prefixPattern = $hasNamespace
+			? "^$prefix$anything*$"
+			: "^(?:[^:$rowDelimiter]*:)?$prefix$anything*$";
+		preg_match_all( "/$prefixPattern/miu", $haystack, $matches );
+
+		$results = [];
+		foreach ( array_slice( $matches[0], $offset, $limit ) as $match ) {
+			try {
+				$title = $this->titleParser->parseTitle( $match );
+				$results[] = $this->titleFormatter->getPrefixedText( $title );
+			} catch ( MalformedTitleException ) {
+				$results[] = $match;
+			}
+		}
+
+		return $results;
+	}
+
 	private function getStaticMessageGroupsHaystack(): string {
 		$groups = $this->messageGroupFactory->getGroups();
 		$data = new SplMinHeap();
