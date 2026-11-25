@@ -1,7 +1,5 @@
 'use strict';
 
-/* eslint-env jest */
-
 const { mount } = require( '@vue/test-utils' );
 const MultiselectEntitySelector = require( '../../../resources/src/ext.translate.entity.selector/MultiselectEntitySelector.vue' );
 

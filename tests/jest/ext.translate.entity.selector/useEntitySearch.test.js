@@ -1,7 +1,5 @@
 'use strict';
 
-/* eslint-env jest */
-
 const useEntitySearch = require( '../../../resources/src/ext.translate.entity.selector/useEntitySearch.js' );
 
 // Mock dependencies
