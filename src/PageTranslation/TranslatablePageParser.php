@@ -171,42 +171,33 @@ class TranslatablePageParser {
 
 		// If no id given in the source, default to a new section id
 		$id = TranslationUnit::NEW_UNIT_ID;
-		if ( $count === 1 ) {
-			foreach ( $matches as $match ) {
-				[ /*full*/, $id ] = $match;
 
-				if ( trim( $id ) === '' ) {
-					throw new ParsingFailure(
-						'Translation unit marker has no name',
-						new MessageValue( 'pt-shake-empty-marker' )
-					);
-				}
+		foreach ( $matches as [ , $id ] ) {
+			$id = trim( $id );
+			if ( $id === '' ) {
+				throw new ParsingFailure(
+					'Translation unit marker has no name',
+					new MessageValue( 'pt-shake-empty-marker' )
+				);
+			}
 
-				if ( trim( $id ) !== $id ) {
-					throw new ParsingFailure(
-						'Translation unit marker has leading or trailing whitespace',
-						new MessageValue( 'pt-shake-whitespace', [ wfEscapeWikiText( $id ) ] )
-					);
-				}
+			// Currently handle only these two standard places.
+			// Is this too strict?
+			// Normal sections
+			$content = preg_replace( '/^<!--T:(.*?)-->[ \n]/', '', $content );
+			// Sections with title
+			$content = preg_replace( '/\s*<!--T:(.*?)-->$/m', '', $content );
 
-				// Currently handle only these two standard places.
-				// Is this too strict?
-				$rer1 = '~^<!--T:(.*?)-->( |\n)~'; // Normal sections
-				$rer2 = '~\s*<!--T:(.*?)-->$~m'; // Sections with title
-				$content = preg_replace( $rer1, '', $content );
-				$content = preg_replace( $rer2, '', $content );
-
-				if ( preg_match( $re, $content ) === 1 ) {
-					throw new ParsingFailure(
-						'Translation unit marker is in unsupported position',
-						new MessageValue( 'pt-shake-position', [ wfEscapeWikiText( $content ) ] )
-					);
-				} elseif ( trim( $content ) === '' ) {
-					throw new ParsingFailure(
-						'Translation unit has no content besides marker',
-						new MessageValue( 'pt-shake-empty', [ wfEscapeWikiText( $id ) ] )
-					);
-				}
+			if ( preg_match( $re, $content ) ) {
+				throw new ParsingFailure(
+					'Translation unit marker is in unsupported position',
+					new MessageValue( 'pt-shake-position', [ wfEscapeWikiText( $content ) ] )
+				);
+			} elseif ( trim( $content ) === '' ) {
+				throw new ParsingFailure(
+					'Translation unit has no content besides marker',
+					new MessageValue( 'pt-shake-empty', [ wfEscapeWikiText( $id ) ] )
+				);
 			}
 		}
 
