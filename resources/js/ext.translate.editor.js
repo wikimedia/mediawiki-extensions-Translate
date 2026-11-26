@@ -1551,9 +1551,7 @@
 							.addClass( 'row message-desc-control' )
 							.append( $( '<a>' )
 								.attr( {
-									href: mw.translate.getDocumentationEditURL(
-										this.message.title.replace( /\/[a-z-]+$/, '' )
-									),
+									href: mw.translate.getDocumentationEditURL( this.message.title ),
 									target: '_blank'
 								} )
 								.addClass( 'message-desc-edit' )

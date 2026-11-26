@@ -93,8 +93,7 @@
 
 			return api.postWithToken( 'csrf', {
 				action: 'edit',
-				title: translateEditor.message.title
-					.replace( /\/[a-z-]+$/, '/' + mw.config.get( 'wgTranslateDocumentationLanguageCode' ) ),
+				title: mw.translate.getDocumentationTitle( translateEditor.message.title ),
 				text: newDocumentation
 			} ).done( function ( response ) {
 				var $messageDesc = translateEditor.$editor.find( '.infocolumn-block .message-desc' );
@@ -117,9 +116,7 @@
 				} else if ( response.edit.captcha ) {
 					// The edit page can show every CAPTCHA type. A new tab keeps the text in the textarea.
 					const $editLink = $( '<a>' ).attr( {
-						href: mw.translate.getDocumentationEditURL(
-							translateEditor.message.title.replace( /\/[a-z-]+$/, '' )
-						),
+						href: mw.translate.getDocumentationEditURL( translateEditor.message.title ),
 						target: '_blank'
 					} );
 					// Stays until closed, so that the user has time to use the link.
@@ -845,14 +842,28 @@
 
 	mw.translate = $.extend( mw.translate, {
 		/**
-		 * Get the documentation edit URL for a title
+		 * Get the documentation title for a message
 		 *
-		 * @param {string} title Message title with namespace
+		 * @param {string} messageTitle Message title with namespace and language code
+		 * @return {string} Documentation title
+		 */
+		getDocumentationTitle: function ( messageTitle ) {
+			// The language code is always the last part. Codes can have digits, like es-419.
+			return messageTitle.replace(
+				/\/[^/]+$/,
+				'/' + mw.config.get( 'wgTranslateDocumentationLanguageCode' )
+			);
+		},
+
+		/**
+		 * Get the documentation edit URL for a message
+		 *
+		 * @param {string} messageTitle Message title with namespace and language code
 		 * @return {string} URL for editing the documentation
 		 */
-		getDocumentationEditURL: function ( title ) {
+		getDocumentationEditURL: function ( messageTitle ) {
 			return mw.util.getUrl(
-				title + '/' + mw.config.get( 'wgTranslateDocumentationLanguageCode' ),
+				mw.translate.getDocumentationTitle( messageTitle ),
 				{ action: 'edit' }
 			);
 		}
