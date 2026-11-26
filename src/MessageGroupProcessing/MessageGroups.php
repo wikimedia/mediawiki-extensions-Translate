@@ -13,6 +13,7 @@ use MediaWiki\Extension\Translate\MessageLoading\MessageHandle;
 use MediaWiki\Extension\Translate\MessageProcessing\StringMatcher;
 use MediaWiki\Extension\Translate\Services;
 use MediaWiki\Extension\Translate\Utilities\Utilities;
+use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
 use RuntimeException;
@@ -154,11 +155,13 @@ class MessageGroups {
 			$services->getTranslatablePageMessageGroupFactory()
 		];
 
+		$secretKey = (string)MediaWikiServices::getInstance()->getMainConfig()->get( MainConfigNames::SecretKey );
 		foreach ( $factories as $factory ) {
 			$this->groupLoaders[] = new CachedMessageGroupFactoryLoader(
 				$cache,
 				$dbProvider,
-				$factory
+				$factory,
+				$secretKey
 			);
 		}
 
