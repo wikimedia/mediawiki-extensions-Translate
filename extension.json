@@ -1119,7 +1119,8 @@
 				"translate-tag-page-wikipage-desc",
 				"tux-watch-group",
 				"tux-unwatch-group",
-				"tux-subscription-error"
+				"tux-subscription-error",
+				"translate-js-support-unsaved-warning-confirm"
 			]
 		},
 		"ext.translate.special.translate.styles": {

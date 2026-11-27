@@ -211,7 +211,7 @@
 	function checkDirty() {
 		if ( mw.translate.isDirty() ) {
 			// eslint-disable-next-line no-alert
-			return confirm( mw.msg( 'translate-js-support-unsaved-warning' ) );
+			return confirm( mw.msg( 'translate-js-support-unsaved-warning-confirm' ) );
 		}
 		return true;
 	}
