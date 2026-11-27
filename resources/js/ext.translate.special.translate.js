@@ -271,7 +271,12 @@
 				state.language );
 		}
 
-		api.parse( description ).done( function ( parsedDescription ) {
+		api.parse( description, {
+			wrapoutputclass: '',
+			disabletoc: true,
+			disablelimitreport: true,
+			disableeditsection: true
+		} ).done( function ( parsedDescription ) {
 			// The parsed text is returned in a <p> tag,
 			// so it's removed here.
 			$description.html( parsedDescription );
