@@ -17,6 +17,7 @@ use MediaWiki\Message\Message;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Permissions\PermissionStatus;
 use MediaWiki\SpecialPage\UnlistedSpecialPage;
+use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
 use SplObjectStorage;
 use Wikimedia\ObjectFactory\ObjectFactory;
@@ -184,7 +185,11 @@ class MoveTranslatableBundleSpecialPage extends UnlistedSpecialPage {
 		return $this->getContext()->getCsrfTokenSet()->matchTokenField( 'wpEditToken' );
 	}
 
-	/** Pretty-print the list of errors. */
+	/**
+	 * Pretty-print the list of errors.
+	 *
+	 * @param SplObjectStorage<Title,Status> $errors
+	 */
 	protected function showErrors( SplObjectStorage $errors ): void {
 		// If there are many errors, for performance reasons we must parse them all at once
 		$s = '';

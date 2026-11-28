@@ -165,6 +165,7 @@ class MoveTranslatableBundleMaintenanceScript extends BaseMaintenanceScript {
 		$this->output( "Finished moving '$currentBundleName' to '$newBundleName' $subpageMsg\n" );
 	}
 
+	/** @param SplObjectStorage<Title,Status> $errors */
 	private function parseErrorMessage( SplObjectStorage $errors ): string {
 		$errorMsg = wfMessage( 'pt-movepage-blockers', count( $errors ) )->text() . "\n";
 		foreach ( $errors as $title ) {

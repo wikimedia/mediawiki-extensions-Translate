@@ -78,6 +78,7 @@ class DeleteEqualTranslationsMaintenanceScript extends BaseMaintenanceScript {
 		}
 	}
 
+	/** @return SplObjectStorage<TitleValue,Message> */
 	private function getEqualMessages( MessageCollection $collection ): SplObjectStorage {
 		$collection->filter( MessageCollection::FILTER_TRANSLATED, MessageCollection::INCLUDE_MATCHING );
 		$collection->loadTranslations();
@@ -95,10 +96,10 @@ class DeleteEqualTranslationsMaintenanceScript extends BaseMaintenanceScript {
 		return $messages;
 	}
 
+	/** @param SplObjectStorage<TitleValue,Message> $messages */
 	private function getUserStats( SplObjectStorage $messages ): array {
 		$stats = [];
 		foreach ( $messages as $key ) {
-			/** @var Message $message */
 			$message = $messages[$key];
 			$index = $message->getProperty( 'last-translator-text' );
 			$stats[$index] = ( $stats[$index] ?? 0 ) + 1;
@@ -115,10 +116,9 @@ class DeleteEqualTranslationsMaintenanceScript extends BaseMaintenanceScript {
 		}
 	}
 
+	/** @param SplObjectStorage<TitleValue,Message> $messages */
 	private function printMessages( SplObjectStorage $messages ): void {
-		/** @var TitleValue $key */
 		foreach ( $messages as $key ) {
-			/** @var Message $message */
 			$message = $messages[$key];
 			$title = Title::newFromLinkTarget( $key );
 			$this->output(
@@ -127,6 +127,10 @@ class DeleteEqualTranslationsMaintenanceScript extends BaseMaintenanceScript {
 		}
 	}
 
+	/**
+	 * @param SplObjectStorage<TitleValue,Message> $messages
+	 * @param string $reason
+	 */
 	private function deleteMessages( SplObjectStorage $messages, string $reason ): void {
 		$services = MediaWikiServices::getInstance();
 		$wikiPageFactory = $services->getWikiPageFactory();
@@ -134,7 +138,6 @@ class DeleteEqualTranslationsMaintenanceScript extends BaseMaintenanceScript {
 
 		$user = FuzzyBot::getUser();
 
-		/** @var TitleValue $key */
 		foreach ( $messages as $key ) {
 			$title = Title::newFromLinkTarget( $key );
 			$page = $wikiPageFactory->newFromTitle( $title );
