@@ -1060,9 +1060,13 @@ class PageTranslationSpecialPage extends SpecialPage {
 
 	private function getLanguageOptions( ?string $interfaceLanguage = null ): array {
 		$languages = Utilities::getLanguageNames( $interfaceLanguage );
+		// Message documentation is not a language that pages are translated into
+		$documentationLanguageCode = $this->getConfig()->get( 'TranslateDocumentationLanguageCode' );
 		$options = [];
 		foreach ( $languages as $code => $name ) {
-			$options[$code] = $name;
+			if ( $code !== $documentationLanguageCode ) {
+				$options[$code] = $name;
+			}
 		}
 
 		return $options;

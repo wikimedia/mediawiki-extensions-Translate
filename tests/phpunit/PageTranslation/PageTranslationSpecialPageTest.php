@@ -80,6 +80,20 @@ class PageTranslationSpecialPageTest extends SpecialPageTestBase {
 		$this->assertStringNotContainsString( 'has been marked up for translation', $html );
 	}
 
+	public function testPriorityLanguagesDoNotOfferDocumentationLanguage(): void {
+		$this->overrideConfigValue( 'TranslateDocumentationLanguageCode', 'qqq' );
+		$title = $this->insertPage( 'TestPageForPriorityLanguages', '<translate>Hello world</translate>' )['title'];
+		$request = new FauxRequest( [
+			'do' => 'mark',
+			'target' => $title->getPrefixedText(),
+		] );
+
+		[ $html ] = $this->executeSpecialPage( '', $request, 'en', $this->getTestSysop()->getUser() );
+		$this->assertStringContainsString( 'name="prioritylangs[]"', $html );
+		$this->assertStringContainsString( 'value="de"', $html );
+		$this->assertStringNotContainsString( 'value="qqq"', $html );
+	}
+
 	public function testValidPriorityLanguageSucceeds(): void {
 		$html = $this->executeMarkRequest( $this->getMarkedPageTitle(), [ 'de' ] );
 		$this->assertStringNotContainsString( 'Invalid language', $html );
