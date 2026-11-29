@@ -68,10 +68,24 @@ function configureHideUnchangedTranslationUnits( $container ) {
 	} );
 }
 
+function configureTitleUnitState( $container ) {
+	var $form = $container.find( '.mw-tpt-sp-markform' );
+	var $input = $form.find( 'input[name="translatetitle"]' );
+	if ( !$input.length ) {
+		return;
+	}
+	// Hide the "Page display title" unit while it is not going to be translated
+	$form.toggleClass( 'mw-tpt-title-not-translated', !$input.prop( 'checked' ) );
+	$input.on( 'change', function () {
+		$form.toggleClass( 'mw-tpt-title-not-translated', !$( this ).prop( 'checked' ) );
+	} );
+}
+
 // Init
 $( function () {
 	var $container = $( '#mw-content-text' );
 	configurePostLinks( $container );
 	configureDropdownForFuzzySelector( $container );
 	configureHideUnchangedTranslationUnits( $container );
+	configureTitleUnitState( $container );
 } );
