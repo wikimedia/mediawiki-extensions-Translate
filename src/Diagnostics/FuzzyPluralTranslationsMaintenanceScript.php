@@ -17,6 +17,7 @@ use MediaWiki\Extension\Translate\SystemUsers\FuzzyBot;
 use MediaWiki\Extension\Translate\Utilities\BaseMaintenanceScript;
 use MediaWiki\Extension\Translate\Utilities\MediaWikiPlural;
 use MediaWiki\Extension\Translate\Utilities\Utilities;
+use MediaWiki\Extension\Translate\Validation\Validators\MediaWikiPluralValidator;
 use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWiki\Language\FormatterFactory;
 use MediaWiki\Page\WikiPageFactory;
@@ -41,6 +42,8 @@ class FuzzyPluralTranslationsMaintenanceScript extends BaseMaintenanceScript {
 	private JobQueueGroup $jobQueueGroup;
 	private RevisionLookup $revisionLookup;
 	private WikiPageFactory $wikiPageFactory;
+	private MediaWikiPluralValidator $pluralParser;
+	private int $minForms = 0;
 
 	public function __construct() {
 		parent::__construct();
@@ -67,6 +70,13 @@ class FuzzyPluralTranslationsMaintenanceScript extends BaseMaintenanceScript {
 			self::HAS_ARG
 		);
 		$this->addOption(
+			'min-forms',
+			'(optional) Only mark translations where a {{PLURAL:}} has at least this many forms. ' .
+				'Forms with an explicit number, such as 1=, do not count.',
+			self::OPTIONAL,
+			self::HAS_ARG
+		);
+		$this->addOption(
 			'really',
 			'(optional) Really make the edits, no dry run'
 		);
@@ -79,6 +89,11 @@ class FuzzyPluralTranslationsMaintenanceScript extends BaseMaintenanceScript {
 		$this->jobQueueGroup = $services->getJobQueueGroup();
 		$this->revisionLookup = $services->getRevisionLookup();
 		$this->wikiPageFactory = $services->getWikiPageFactory();
+		$this->pluralParser = new MediaWikiPluralValidator(
+			$services->getLanguageFactory(),
+			$services->getParserFactory(),
+			$services->getUserFactory()
+		);
 	}
 
 	public function execute(): void {
@@ -86,6 +101,15 @@ class FuzzyPluralTranslationsMaintenanceScript extends BaseMaintenanceScript {
 		$languageCode = $this->getOption( 'language' );
 		$summary = $this->validateSummary( $this->getOption( 'summary' ) );
 		$this->validateLanguage( $languageCode );
+
+		if ( $this->hasOption( 'min-forms' ) ) {
+			$minForms = $this->getOption( 'min-forms' );
+			if ( !ctype_digit( $minForms ) || (int)$minForms < 2 ) {
+				$this->fatalError( 'The value of --min-forms must be an integer of 2 or more.' );
+			}
+			$this->minForms = (int)$minForms;
+			$this->output( "Only translations with at least {$this->minForms} plural forms\n" );
+		}
 
 		$groupId = $this->getOption( 'group' );
 		$group = MessageGroups::getGroup( $groupId );
@@ -224,6 +248,9 @@ class FuzzyPluralTranslationsMaintenanceScript extends BaseMaintenanceScript {
 				if ( $translation === null || !MediaWikiPlural::hasPlural( $translation ) ) {
 					continue;
 				}
+				if ( $this->minForms > 0 && $this->getMaxFormCount( $translation ) < $this->minForms ) {
+					continue;
+				}
 				$stats[$id]['plural']++;
 
 				$isFuzzy = $message->hasTag( 'fuzzy' );
@@ -250,6 +277,16 @@ class FuzzyPluralTranslationsMaintenanceScript extends BaseMaintenanceScript {
 		}
 
 		return [ $candidates, $stats ];
+	}
+
+	/** Largest number of forms in one {{PLURAL:}}, without the forms that have an explicit number */
+	private function getMaxFormCount( string $translation ): int {
+		$max = 0;
+		foreach ( $this->pluralParser->getPluralForms( $translation ) as $forms ) {
+			$max = max( $max, count( MediaWikiPluralValidator::removeExplicitPluralForms( $forms ) ) );
+		}
+
+		return $max;
 	}
 
 	private function listCandidates( array $candidates ): void {
