@@ -12,7 +12,6 @@ use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Storage\PageUpdateStatus;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentity;
-use SplFileObject;
 use StatusValue;
 
 /**
@@ -49,13 +48,16 @@ class CsvTranslationImporter {
 			'groupNotFoundRows' => []
 		];
 
-		$csvFileContent = new SplFileObject( $csvFilePath, 'r' );
-		while ( !$csvFileContent->eof() ) {
+		$csvRows = $this->readCsvRows( $csvFilePath );
+		if ( $csvRows === null ) {
+			return StatusValue::newFatal( 'CSV file could not be opened' );
+		}
+
+		foreach ( $csvRows as $csvRow ) {
 			// Increment the row count at the beginning since we have a bunch of jump statements
 			// at various placaes
 			++$currentRowCount;
 
-			$csvRow = $csvFileContent->fgetcsv( ',', '"', "\\" );
 			if ( $this->isCsvRowEmpty( $csvRow ) ) {
 				continue;
 			}
@@ -256,6 +258,33 @@ class CsvTranslationImporter {
 		}
 
 		return null;
+	}
+
+	/**
+	 * Read all rows of the CSV file. The CSV methods of SplFileObject are
+	 * deprecated in PHP 8.6, so this uses fgetcsv() on a stream (T445718).
+	 *
+	 * @return (string|null)[][]|null The rows, or null if the file cannot be opened
+	 */
+	private function readCsvRows( string $csvFilePath ): ?array {
+		$csvFile = fopen( $csvFilePath, 'r' );
+		if ( $csvFile === false ) {
+			return null;
+		}
+
+		$csvRows = [];
+		try {
+			while ( !feof( $csvFile ) ) {
+				$csvRow = fgetcsv( $csvFile, null, ',', '"', '\\' );
+				if ( $csvRow !== false ) {
+					$csvRows[] = $csvRow;
+				}
+			}
+		} finally {
+			fclose( $csvFile );
+		}
+
+		return $csvRows;
 	}
 
 	/** @param (string|null)[] $csvRow */
