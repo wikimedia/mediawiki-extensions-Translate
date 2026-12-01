@@ -414,6 +414,7 @@
 	"tux-editor-doc-editor-placeholder": "Dokumentacija sporočila",
 	"tux-editor-doc-editor-save": "Objavi dokumentacijo",
 	"tux-editor-doc-editor-cancel": "Prekliči",
+	"tux-editor-doc-editor-captcha": "Za objavo dokumentacije je potrebno varnostno preverjanje. [$1 Uredite stran dokumentacije], da jo objavite.",
 	"tux-messagetable-more-messages": "še $1 {{PLURAL:$1|sporočilo|sporočili|sporočila|sporočil}}",
 	"tux-messagetable-loading-messages": "Nalaganje {{PLURAL:$1|sporočila|sporočil}} ...",
 	"tux-message-filter-placeholder": "Filtrirajte seznam",

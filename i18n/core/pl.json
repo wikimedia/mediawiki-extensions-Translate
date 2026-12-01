@@ -440,6 +440,7 @@
 	"tux-editor-doc-editor-placeholder": "Dokumentacja komunikatu",
 	"tux-editor-doc-editor-save": "Opublikuj dokumentację",
 	"tux-editor-doc-editor-cancel": "Anuluj",
+	"tux-editor-doc-editor-captcha": "Opublikowanie dokumentacji wymaga kontroli bezpieczeństwa. Aby ją opublikować, [$1 edytuj stronę dokumentacji].",
 	"tux-messagetable-more-messages": "$1 {{PLURAL:$1|kolejny komunikat|kolejne komunikaty|kolejnych komunikatów}}",
 	"tux-messagetable-loading-messages": "Ładowanie {{PLURAL:$1|komunikatu|komunikatów}}...",
 	"tux-message-filter-placeholder": "Filtruj listę",

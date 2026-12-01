@@ -358,6 +358,7 @@
 	"tux-editor-doc-editor-placeholder": "Documentazione del messaggio",
 	"tux-editor-doc-editor-save": "Pubblica documentazione",
 	"tux-editor-doc-editor-cancel": "Annulla",
+	"tux-editor-doc-editor-captcha": "La pubblicazione della documentazione richiede un controllo di sicurezza. [$1 Modifica la pagina della documentazione] per pubblicarla.",
 	"tux-messagetable-more-messages": "$1 {{PLURAL:$1|altro messaggio|altri messaggi}}",
 	"tux-messagetable-loading-messages": "Carico {{PLURAL:$1|messaggio|messaggi}}...",
 	"tux-message-filter-placeholder": "Filtra la lista",

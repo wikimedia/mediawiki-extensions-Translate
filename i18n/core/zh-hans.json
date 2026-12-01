@@ -464,6 +464,7 @@
 	"tux-editor-doc-editor-placeholder": "消息文档",
 	"tux-editor-doc-editor-save": "发布文档",
 	"tux-editor-doc-editor-cancel": "取消",
+	"tux-editor-doc-editor-captcha": "发布文档需要经过安全检查。请[$1 编辑文档页面]以发布文档。",
 	"tux-messagetable-more-messages": "还有$1条消息",
 	"tux-messagetable-loading-messages": "正在加载$1{{PLURAL:$1|条消息}}…",
 	"tux-message-filter-placeholder": "过滤列表",

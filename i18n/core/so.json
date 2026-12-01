@@ -408,6 +408,7 @@
 	"tux-editor-doc-editor-placeholder": "Dukumeenti farriinta",
 	"tux-editor-doc-editor-save": "Daabac dukumeentiga",
 	"tux-editor-doc-editor-cancel": "Jooji",
+	"tux-editor-doc-editor-captcha": "Daabacaadda dukumentiyada waxay u baahan tahay hubin amni. [$1 Wax ka beddel bogga dukumentiyada] si aad u daabacdo.",
 	"tux-messagetable-more-messages": "$1 {{PLURAL:$1|farriin|fariimo}} dheeraad ah",
 	"tux-messagetable-loading-messages": "Soo raraya {{PLURAL:$1|farriin|fariimo}}...",
 	"tux-message-filter-placeholder": "liiska shaandhada",
