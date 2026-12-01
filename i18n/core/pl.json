@@ -289,6 +289,7 @@
 	"translate-smg-group-message-tag-label": "{{PLURAL:$1|Znacznik|Znaczniki}}:",
 	"translate-smg-group-message-message-content": "Treść:",
 	"translate-smg-group-message-message-target": "Cel:",
+	"translate-smg-group-message-message-replacement": "Tekst zastępczy:",
 	"translate-smg-group-message-message-other-langs": "Inne języki:",
 	"translate-smg-loading": "Ładowanie…",
 	"translate-smg-unknown-error": "Podczas przetwarzania Twojego żądania wystąpił nieznany błąd.",

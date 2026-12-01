@@ -21,5 +21,10 @@
 	"pt-deletepage-current": "Siidonamma:",
 	"pm-savepages-button-label": "Vurke",
 	"pm-cancel-button-label": "Gaskkalduhte",
-	"pp-cancel-button-label": "Gaskkalduhte"
+	"pm-pagename-missing": "Čále siidonama.",
+	"pm-pagetitle-missing": "Čále siidonama.",
+	"pp-pagename-placeholder": "Čále siidonama",
+	"pp-cancel-button-label": "Gaskkalduhte",
+	"pp-pagename-missing": "Čále siidonama.",
+	"tpt-generic-button": "Nanne"
 }
