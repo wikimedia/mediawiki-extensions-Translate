@@ -5,12 +5,15 @@ declare( strict_types = 1 );
 namespace MediaWiki\Extension\Translate\Synchronization;
 
 use MediaWiki\Extension\Translate\LogNames;
+use MediaWiki\Extension\Translate\MessageGroupProcessing\MessageGroups;
 use MediaWiki\Extension\Translate\MessageLoading\RebuildMessageIndexJob;
 use MediaWiki\Extension\Translate\Services;
+use MediaWiki\Extension\Translate\Statistics\MessageGroupStats;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\MediaWikiServices;
 use Psr\Log\LoggerInterface;
+use Wikimedia\Timestamp\ConvertibleTimestamp;
 
 /**
  * @author Abijeet Patro
@@ -50,11 +53,13 @@ class CompleteExternalTranslationMaintenanceScript extends Maintenance {
 		);
 
 		$groupsInProgress = [];
+		$groupsDone = [];
+		$groupsTimedOut = [];
 		foreach ( $groupsInSync as $groupId ) {
 			$groupResponse = $groupSyncCache->getSynchronizationStatus( $groupId );
 
 			if ( $groupResponse->isDone() ) {
-				$groupSyncCache->endSync( $groupId );
+				$groupsDone[] = $groupId;
 				continue;
 			}
 
@@ -73,13 +78,23 @@ class CompleteExternalTranslationMaintenanceScript extends Maintenance {
 
 				$count = count( $remainingMessages );
 				wfLogWarning( "UpdateMessageJob timed out for group $groupId with $count message(s) remaining" );
-				$groupSyncCache->forceEndSync( $groupId );
-
-				$groupSyncCache->addGroupErrors( $groupResponse );
-
+				$groupsTimedOut[$groupId] = $groupResponse;
 			} else {
 				$groupsInProgress[] = $groupId;
 			}
+		}
+
+		// The jobs that completed can have changed fuzzy tags, also in the groups that timed out.
+		// Refresh the stats before the synchronization ends.
+		$this->refreshGroupStats( array_merge( $groupsDone, array_keys( $groupsTimedOut ) ) );
+
+		foreach ( $groupsDone as $groupId ) {
+			$groupSyncCache->endSync( $groupId );
+		}
+
+		foreach ( $groupsTimedOut as $groupId => $groupResponse ) {
+			$groupSyncCache->forceEndSync( $groupId );
+			$groupSyncCache->addGroupErrors( $groupResponse );
 		}
 
 		if ( !$groupsInProgress ) {
@@ -90,6 +105,42 @@ class CompleteExternalTranslationMaintenanceScript extends Maintenance {
 
 		$logger->info( "Script completed successfully." );
 		$this->printSummaryInfo( $groupSyncCache, $logger, $groupsInProgress );
+	}
+
+	/**
+	 * UpdateMessageJob adds and removes fuzzy tags without edits to the translations.
+	 * Thus, the stats of the groups and of their parent aggregate groups are out of date.
+	 * Refresh them before the synchronization ends, because the export uses the stats.
+	 *
+	 * Refresh all groups in one call. Many groups have the same parent aggregate groups,
+	 * and the refresh of an aggregate group is slow. Thus, refresh each aggregate group
+	 * only one time, after all of its subgroups.
+	 *
+	 * @param string[] $syncedGroupIds
+	 */
+	private function refreshGroupStats( array $syncedGroupIds ): void {
+		$groupIds = [];
+		foreach ( $syncedGroupIds as $groupId ) {
+			$group = MessageGroups::getGroup( $groupId );
+			if ( !$group ) {
+				continue;
+			}
+
+			$groupIds[] = $groupId;
+			if ( $group->getKeys() !== [] ) {
+				$groupIds = array_merge( $groupIds, MessageGroups::getSharedGroups( $group ) );
+			}
+		}
+
+		if ( $groupIds === [] ) {
+			return;
+		}
+
+		$groupIds = array_unique( $groupIds );
+		$startTime = ConvertibleTimestamp::hrtime();
+		MessageGroupStats::clearGroup( $groupIds );
+		$duration = round( ( ConvertibleTimestamp::hrtime() - $startTime ) / 1e9, 1 );
+		$this->output( 'Refreshed the stats of groups: ' . implode( ', ', $groupIds ) . ". Time: $duration s.\n" );
 	}
 
 	private function printSummaryInfo(
