@@ -152,7 +152,6 @@
 	"pt-shake-multiple": "Hai demasiados marcadores de unidade de tradución para unha única unidade.\nAsegúrate de que as unidades de tradución están separadas por liñas en branco.\nTexto da unidade de tradución: <pre>$1</pre>",
 	"pt-shake-position": "Os marcadores de unidade de tradución atópanse nunha posición inesperada.\nTexto da unidade de tradución: <pre>$1</pre>",
 	"pt-shake-empty": "Unidade de tradución baleira para o marcador «$1».",
-	"pt-shake-whitespace": "O marcador de unidade de tradución «$1» ten espazos en branco ao principio ou ao final.",
 	"pt-shake-empty-marker": "Non se permite un marcador de unidade de tradución baleiro.",
 	"log-description-pagetranslation": "Rexistro de accións e operacións relacionadas co sistema de tradución de páxinas",
 	"log-name-pagetranslation": "Rexistro de tradución de páxinas",

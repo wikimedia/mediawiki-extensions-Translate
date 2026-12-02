@@ -164,7 +164,6 @@
 	"pt-shake-multiple": "Meerdere markeringen voor vertaaleenheden voor een enkele vertaaleenheid aangetroffen.\nZorg ervoor dat de vertaaleenheden worden gescheiden door lege regels.\nTekst vertaaleenheid: <pre>$1</pre>",
 	"pt-shake-position": "Markeringen voor vertaaleenheden op een onverwachte plaats.\nTekst vertaaleenheid: <pre>$1</pre>",
 	"pt-shake-empty": "Lege vertaaleenheid voor markering $1.",
-	"pt-shake-whitespace": "De vertaaleenheidmarkering \"$1\" heeft spaties aan het begin of einde.",
 	"pt-shake-empty-marker": "Een lege vertaaleenheidmarkering is niet toegestaan.",
 	"log-description-pagetranslation": "Logboek voor handelingen betreffende het paginavertaalsysteem",
 	"log-name-pagetranslation": "Logboek paginavertaling",

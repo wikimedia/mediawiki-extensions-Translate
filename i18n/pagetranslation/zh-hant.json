@@ -173,7 +173,6 @@
 	"pt-shake-multiple": "一個翻譯單元中含多個翻譯單元標記。\n請確保譯翻譯單元是由空白行分隔。\n翻譯單元內容：<pre>$1</pre>",
 	"pt-shake-position": "翻譯單元標記在預期之外的位置。\n翻譯單元內容：<pre>$1</pre>",
 	"pt-shake-empty": "翻譯單元標記\"$1\"是空的。",
-	"pt-shake-whitespace": "翻譯單元標記\"$1\"的前後有空格。",
 	"pt-shake-empty-marker": "不允許出現空的翻譯單元標記。",
 	"log-description-pagetranslation": "與頁面翻譯系統相關的操作日誌",
 	"log-name-pagetranslation": "頁面翻譯日誌",

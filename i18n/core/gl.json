@@ -412,6 +412,7 @@
 	"tux-editor-doc-editor-placeholder": "Documentación da mensaxe",
 	"tux-editor-doc-editor-save": "Publicar a documentación",
 	"tux-editor-doc-editor-cancel": "Cancelar",
+	"tux-editor-doc-editor-captcha": "A publicación da documentación necesita unha comprobación de seguranza. [$1 Edita a páxina de documentación] para publicala.",
 	"tux-messagetable-more-messages": "$1 {{PLURAL:$1|mensaxe|mensaxes}} máis",
 	"tux-messagetable-loading-messages": "Cargando {{PLURAL:$1|a mensaxe|as mensaxes}}...",
 	"tux-message-filter-placeholder": "Filtrar a lista",

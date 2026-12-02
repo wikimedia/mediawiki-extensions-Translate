@@ -155,7 +155,6 @@
 	"pt-shake-multiple": "Flere oversættelsesenhedsmarkører for én oversættelsesenhed.\nSørg for, at oversættelsesenhederne er adskilt af blanke linjer.\nOversættelsesenhedstekst:<pre>$1</pre>",
 	"pt-shake-position": "Markører for oversættelsesenhed på uventet position.\nTekst for oversættelsesenhed: <pre>$1</pre>",
 	"pt-shake-empty": "Tom oversættelsesenhed for markøren \"$1\".",
-	"pt-shake-whitespace": "Oversættelsesenhedsmarkøren \"$1\" har indledende eller efterfølgende mellemrum.",
 	"pt-shake-empty-marker": "Tomme oversættelsesenhedsmarkører er ikke tilladt.",
 	"log-description-pagetranslation": "Log for handlinger i forbindelse med systemet for sideoversættelser",
 	"log-name-pagetranslation": "Sideoversættelseslog",
