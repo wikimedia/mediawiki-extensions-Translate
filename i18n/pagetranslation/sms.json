@@ -41,10 +41,12 @@
 	"pm-cancel-button-label": "Jõõsk",
 	"pm-old-translations-missing": "Seeidast $1 jie leäkku vuäʹmm jåårǥlõõzz.",
 	"pm-pagename-missing": "Ǩeeʹrjet seiddnõõm.",
+	"pm-pagetitle-missing": "Ǩeeʹrjet seiddnõõm.",
 	"pp-pagename-placeholder": "Ǩeeʹrjet seiddnõõm",
 	"pp-save-button-label": "Õlmstââʹtt",
 	"pp-cancel-button-label": "Jõõsk",
 	"pp-pagename-missing": "Ǩeeʹrjet seiddnõõm.",
 	"pp-diff-old-header": "Käivvteʹkstt",
-	"tpt-generic-button": "Priim"
+	"tpt-generic-button": "Priim",
+	"tpt-manage-message-group-subscriptions-raw-titles": "Joouk:"
 }
