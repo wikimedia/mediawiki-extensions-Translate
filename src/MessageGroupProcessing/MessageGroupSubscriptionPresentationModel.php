@@ -21,10 +21,9 @@ class MessageGroupSubscriptionPresentationModel extends EchoEventPresentationMod
 
 	/** @inheritDoc */
 	public function getPrimaryLink() {
-		if ( $this->isBundled() ) {
-			return false;
-		}
-
+		// Notifications are bundled by message group (see onEchoGetBundleRules()), so a
+		// bundle links to its group too. Echo's cross-wiki list shows a bundle as one row
+		// without an expand button, so without this link it leads nowhere there (T400310).
 		$groupId = $this->event->getExtraParam( 'groupId' );
 		return [
 			'url' => SpecialPage::getTitleFor( 'Translate', $groupId )->getFullURL(),
