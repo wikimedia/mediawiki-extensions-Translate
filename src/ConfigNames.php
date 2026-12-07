@@ -20,6 +20,11 @@ namespace MediaWiki\Extension\Translate;
 // phpcs:disable Generic.NamingConventions.UpperCaseConstantName.ClassConstantNotUpperCase
 class ConfigNames {
 	/**
+	 * API URL path (string) to enable integration with the Translate Tagger API, or null to disable it.
+	 */
+	public const EnableTranslateTaggerAPIIntegration = 'TranslateEnableTranslateTaggerAPIIntegration';
+
+	/**
 	 * Add language filter to the Special:RecentChanges
 	 */
 	public const RecentChangesLanguageFilter = 'TranslateRecentChangesLanguageFilter';
@@ -260,6 +265,12 @@ class ConfigNames {
 	 * Maximum number of translations a user can make in the sandbox.
 	 */
 	public const SandboxLimit = 'TranslateSandboxLimit';
+
+	/**
+	 * Maximum number of sandbox accounts that can be created globally (across all users/IPs) per hour. Set to 0 to
+	 * disable.
+	 */
+	public const SandboxCreationHourlyLimit = 'TranslateSandboxCreationHourlyLimit';
 
 	/**
 	 * Pre-save transform for message pages. MediaWiki does this by default (including for pages in the
