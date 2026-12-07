@@ -18,6 +18,17 @@ class YamlTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValue( 'TranslateYamlLibrary', 'phpyaml' );
 	}
 
+	public function testGetLibraryReturnsConfiguredLibrary(): void {
+		$this->overrideConfigValue( 'TranslateYamlLibrary', 'spyc' );
+		$this->assertSame( 'spyc', Yaml::getLibrary() );
+	}
+
+	public function testGetLibraryDetectsDefault(): void {
+		$this->overrideConfigValue( 'TranslateYamlLibrary', null );
+		$expectedLibrary = function_exists( 'yaml_parse' ) ? 'phpyaml' : 'spyc';
+		$this->assertSame( $expectedLibrary, Yaml::getLibrary() );
+	}
+
 	/**
 	 * TODO: test other drivers too.
 	 * @requires function yaml_parse
@@ -57,10 +68,7 @@ class YamlTest extends MediaWikiIntegrationTestCase {
 			'd' => "2.0"
 		];
 
-		global $wgTranslateYamlLibrary;
-		if ( $wgTranslateYamlLibrary === 'phpyaml'
-			&& version_compare( phpversion( 'yaml' ), '2.2.0', '>=' )
-		) {
+		if ( version_compare( phpversion( 'yaml' ), '2.2.0', '>=' ) ) {
 			// https://bugs.php.net/bug.php?id=79866
 			$c = '2';
 		} else {

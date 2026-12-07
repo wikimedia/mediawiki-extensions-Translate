@@ -113,17 +113,13 @@ class YamlFormat extends SimpleFormat implements MetaYamlSchemaExtender {
 
 	private function doHeader( MessageCollection $collection ): string {
 		global $wgSitename;
-		global $wgTranslateYamlLibrary;
 
 		$code = $collection->code;
 		$name = Utilities::getLanguageName( $code );
 		$native = Utilities::getLanguageName( $code, $code );
 		$output = "# Messages for $name ($native)\n";
 		$output .= "# Exported from $wgSitename\n";
-
-		if ( $wgTranslateYamlLibrary !== null ) {
-			$output .= "# Export driver: $wgTranslateYamlLibrary\n";
-		}
+		$output .= "# Export driver: " . Yaml::getLibrary() . "\n";
 
 		return $output;
 	}

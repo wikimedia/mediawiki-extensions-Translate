@@ -1526,7 +1526,7 @@
 		},
 		"TranslateYamlLibrary": {
 			"value": null,
-			"description": "Currently supported YAML drivers are phpyaml or spyc.\n\nFor phpyaml see https://secure.php.net/manual/en/book.yaml.php.\n\nphpyaml is the fastest and based on libyaml so the output should be most compatible. spyc output format is least compatible. spyc needs to be installed using composer. See https://www.mediawiki.org/wiki/Composer"
+			"description": "Currently supported YAML drivers are phpyaml or spyc. If null, phpyaml is used if it is installed, else spyc.\n\nFor phpyaml see https://secure.php.net/manual/en/book.yaml.php.\n\nphpyaml is the fastest and based on libyaml so the output should be most compatible. spyc output format is least compatible. spyc needs to be installed using composer. See https://www.mediawiki.org/wiki/Composer"
 		},
 		"TranslateTranslationDefaultService": {
 			"value": true,

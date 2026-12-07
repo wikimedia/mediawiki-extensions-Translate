@@ -114,7 +114,7 @@ class HookHandler implements
 
 	/** Do late setup that depends on configuration. */
 	public static function setupTranslate(): void {
-		global $wgTranslateYamlLibrary, $wgLogTypes;
+		global $wgLogTypes;
 		$hooks = [];
 
 		/*
@@ -124,8 +124,6 @@ class HookHandler implements
 		if ( !defined( 'TRANSLATE_FUZZY' ) ) {
 			define( 'TRANSLATE_FUZZY', '!!FUZZY!!' );
 		}
-
-		$wgTranslateYamlLibrary ??= function_exists( 'yaml_parse' ) ? 'phpyaml' : 'spyc';
 
 		$hooks['PageSaveComplete'][] = TranslateEditAddons::onSaveComplete( ... );
 

@@ -286,7 +286,7 @@ class ConfigNames {
 	public const RcFilterDefault = 'TranslateRcFilterDefault';
 
 	/**
-	 * Currently supported YAML drivers are phpyaml or spyc.
+	 * Currently supported YAML drivers are phpyaml or spyc. If null, phpyaml is used if it is installed, else spyc.
 	 *
 	 * For phpyaml see https://secure.php.net/manual/en/book.yaml.php.
 	 *
