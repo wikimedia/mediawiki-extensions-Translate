@@ -330,6 +330,7 @@
 	"translate-import-err-gettext-parse-failed": "Die Datei ist keine wohlgeformte Gettext-Datei:\n$1",
 	"translate-import-err-invalid-encoding": "Die Datei enthält eine ungültige UTF-8-Kodierung. Bitte stelle sicher, dass die Datei vor dem Import als UTF-8 gespeichert ist.",
 	"translate-js-support-unsaved-warning": "Es sind nicht veröffentlichte Übersetzungen vorhanden.",
+	"translate-js-support-unsaved-warning-confirm": "Du hast unveröffentlichte Übersetzungen. Wenn du fortfährst, gehen diese verloren. Möchtest du fortfahren?",
 	"translate-documentation-language": "Nachrichtendokumentation",
 	"translate-searchprofile": "Übersetzungen",
 	"translate-searchprofile-tooltip": "Suche in allen Übersetzungen",

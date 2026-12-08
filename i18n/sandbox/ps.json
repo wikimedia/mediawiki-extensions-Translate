@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Ahmed-Najib-Biabani-Ibrahimkhel",
+			"باران",
 			"شاه زمان پټان"
 		]
 	},
@@ -35,7 +36,7 @@
 	"tsb-delete-userpage-summary": "د ازمون‌مخ کارن، کارن مخ ړنگول",
 	"tsb-reject-confirmation": "{{PLURAL:$1|کارن رد شوی|کارنان رد شوي}}",
 	"tsb-accept-confirmation": "{{PLURAL:$1|کارن منل شوی|کارنان منل شوي}}",
-	"translationstash": "ښه راغلئ",
+	"translationstash": "د نوو ژباړونکو ازمون‌مخ",
 	"translate-translationstash-welcome": "ښه راغلئ {{GENDER:$1|$1}}، تاسې يو نوی ژباړن ياست",
 	"translate-translationstash-welcome-note": "ژباړ توکو سره بلد شئ. ځينې پيغامونه وژباړئ او د خپلې خوښې پروژو کې د گډون لپاره د بشپړ ژباړن رښتې ترلاسه کړئ.",
 	"translate-translationstash-initialtranslation": "ستاسې لومړنۍ ژباړه",

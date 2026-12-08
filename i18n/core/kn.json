@@ -93,6 +93,7 @@
 	"supportedlanguages-summary": "ಈ ಪುಟವು {{SITENAME}} ಅಲ್ಲಿನ ಸಕ್ರಿಯ ಭಾಷೆಗಳ ಪಟ್ಟಿಯನ್ನು, ಅವುಗಳೊಂದಿಗೆ ಕೆಲಸವಾಡುತ್ತಿರುವ ಅನುವಾದಕರ ಹೆಸರಿನೊಂದಿಗೆ ತೋರಿಸುತ್ತದೆ. ಒಬ್ಬರು ಅನುವಾದಕರು ಹೆಚ್ಚು ಸಂಪಾದನೆಗಳನ್ನು ಮಾಡಿದಷ್ಟೂ ಅವರ ಹೆಸರು ದೊಡ್ದದಾಗಿ ಕಾಣಿಸುತ್ತದೆ. ಅಡಿಗೆರೆಯ ಬಣ್ಣವು ಅನುವಾದಕರು ಇಲ್ಲಿ ಎಷ್ಟು ಇತ್ತೀಚೆಗೆ ಸಕ್ರಿಯರಾಗಿದ್ದರು ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತದೆ.",
 	"supportedlanguages-translators": "{{PLURAL:$2|{{GENDER:$3|ಅನುವಾದಕ|ಅನುವಾದಕಿ}}|ಅನುವಾದರು}}: $1",
 	"supportedlanguages-recenttranslations": "ಇತ್ತೀಚಿನ ಅನುವಾದಗಳು",
+	"translate-smg-rename-cancel": "ರದ್ದುಮಾಡಿ",
 	"translate-manage-import-new": "ಹೊಸ ಸಂದೇಶ $1",
 	"translate-manage-import-done": "[[Special:Translate/$1|$2]] ಗುಂಪಿಗೆ $3 ಅನುವಾದಗಳ ಆಮದು ಪೂರ್ಣಗೊಂಡಿದೆ!",
 	"importtranslations": "ಭಾಷಾಂತರಗಳನ್ನು ಆಮದು ಮಾಡಿ",
@@ -101,6 +102,8 @@
 	"translate-dynagroup-recent-label": "ಇತ್ತೀಚಿನ ಅನುವಾದಗಳು",
 	"translate-msggroupselector-search-all": "ಎಲ್ಲಾ",
 	"tux-tab-all": "ಎಲ್ಲಾ",
+	"tux-editor-cancel-button-label": "ರದ್ದುಮಾಡಿ",
+	"tux-editor-doc-editor-cancel": "ರದ್ದುಮಾಡಿ",
 	"tux-editor-message-tools-translations": "ಎಲ್ಲಾ ಅನುವಾದಗಳು",
 	"tpt-cleanchanges-language": "ಭಾಷೆ:",
 	"tpt-cleanchanges-language-na": "ಎಲ್ಲಾ"

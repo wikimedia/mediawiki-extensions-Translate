@@ -315,6 +315,7 @@
 	"translate-import-err-gettext-parse-failed": "Datoteka ni pravilno oblikovana datoteka Gettext: \n$1",
 	"translate-import-err-invalid-encoding": "Datoteka vsebuje neveljavno kodiranje UTF-8. Pred uvozom se prepričajte, da je datoteka shranjena kot UTF-8.",
 	"translate-js-support-unsaved-warning": "Imate neobjavljene prevode.",
+	"translate-js-support-unsaved-warning-confirm": "Imate neobjavljene prevode. Če nadaljujete, bodo izgubljeni. Ali želite nadaljevati?",
 	"translate-documentation-language": "Dokumentacija sporočil",
 	"translate-searchprofile": "Prevodi",
 	"translate-searchprofile-tooltip": "Iskanje med vsemi prevodi",

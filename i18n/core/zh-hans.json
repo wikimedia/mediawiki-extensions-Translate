@@ -365,6 +365,7 @@
 	"translate-import-err-gettext-parse-failed": "文件不是符合格式的Gettext文件：\n$1",
 	"translate-import-err-invalid-encoding": "文件包含无效的UTF-8编码。请在导入前保证文件以UTF-8保存。",
 	"translate-js-support-unsaved-warning": "您有未发布的翻译。",
+	"translate-js-support-unsaved-warning-confirm": "您有未发布的翻译。如果继续，您的翻译将会丢失。您确定要继续吗？",
 	"translate-documentation-language": "消息文档",
 	"translate-searchprofile": "翻译",
 	"translate-searchprofile-tooltip": "搜索所有译文",
