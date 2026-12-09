@@ -341,6 +341,7 @@
 	"translate-import-err-gettext-parse-failed": "Plik nie ma prawidłowej struktury Gettext:\n$1",
 	"translate-import-err-invalid-encoding": "Plik zawiera nieprawidłowe kodowanie UTF-8. Przed importem upewnij się, że plik został zapisany w formacie UTF-8.",
 	"translate-js-support-unsaved-warning": "Masz nieopublikowane tłumaczenia.",
+	"translate-js-support-unsaved-warning-confirm": "Nie opublikowano niektórych tłumaczeń. Jeśli kontynuujesz, zostaną one utracone. Czy chcesz kontynuować?",
 	"translate-documentation-language": "opis komunikatu",
 	"translate-searchprofile": "w tłumaczeniach",
 	"translate-searchprofile-tooltip": "Szukaj we wszystkich tłumaczeniach",

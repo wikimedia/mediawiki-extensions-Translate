@@ -309,6 +309,7 @@
 	"translate-import-err-gettext-parse-failed": "El file no’l xe un file Gettext ben formà:\n$1",
 	"translate-import-err-invalid-encoding": "El file el ga na codìfega UTF-8 mìa vàłida. Controła che’l file el sia stà salvà in UTF-8 prima de inportarlo.",
 	"translate-js-support-unsaved-warning": "Te ghe tradusion mìa publicà.",
+	"translate-js-support-unsaved-warning-confirm": "Te ghe tradusion mìa publicà. Se te continui, te łe perdi. Vuto continuar?",
 	"translate-documentation-language": "Documentasion del mesajo",
 	"translate-searchprofile": "Tradusion",
 	"translate-searchprofile-tooltip": "Serca in tute łe tradusion",

@@ -202,5 +202,6 @@
 	"apihelp-discouragetranslation-param-do": "الإجراء المطلوب تنفيذه على الصفحة.",
 	"apihelp-discouragetranslation-paramvalue-do-discourage": "قم بتمييز الصفحة على أنها غير مرغوب فيها، مما يؤدي إلى إخفائها من قوائم الصفحات المراد ترجمتها.",
 	"apihelp-discouragetranslation-paramvalue-do-encourage": "قم بتحديد الصفحة على أنها لم تعد غير مستحبة، مما يؤدي إلى ظهورها في قوائم الصفحات المراد ترجمتها.",
-	"apihelp-discouragetranslation-param-reason": "ملخص السجل الذي سيتم استخدامه عند تسجيل الدخول إلى [[Special:Log/pagetranslation]]"
+	"apihelp-discouragetranslation-param-reason": "ملخص السجل الذي سيتم استخدامه عند تسجيل الدخول إلى [[Special:Log/pagetranslation]]",
+	"apihelp-translate-edit-param-editorinterface": "اسم واجهة المحرر المستخدمة (مثل الترجمة)"
 }
