@@ -367,6 +367,7 @@
 	"tux-editor-placeholder-language": "ترجمۀ شما به $1",
 	"tux-editor-editsummary-placeholder": "توضیح تغییرات (اختیاری)",
 	"tux-editor-paste-original-button-label": "چسباندن متن مبدأ",
+	"tux-editor-copied-original-button-label": "کپی شد!",
 	"tux-editor-discard-changes-button-label": "دور ریختن تغییرات",
 	"tux-editor-save-button-label": "انتشار ترجمه",
 	"tux-editor-skip-button-label": "پرش به بعدی",

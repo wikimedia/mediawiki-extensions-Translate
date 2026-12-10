@@ -1,9 +1,35 @@
 {
 	"@metadata": {
 		"authors": [
-			"Fierodelveneto"
+			"Fierodelveneto",
+			"Vajotwo"
 		]
 	},
+	"searchtranslations": "Serca tradusion",
+	"tux-sst-edit": "Canbia ła tradusion",
+	"tux-sst-view-foreign": "Varda su $1",
+	"tux-sst-search": "Serca",
+	"tux-sst-search-ph": "Serca tradusion",
+	"tux-sst-search-info": "Dòpara i operatori <code>language:</code> o <code>group:</code> par spesifegar mèjo i criteri de reserca",
+	"tux-sst-count": "{{PLURAL:$1|Catà un rizultato|Catà $1 rizultati}}",
+	"tux-sst-facet-language": "Łéngue",
+	"tux-sst-facet-group": "Grupi de mesaji",
+	"tux-sst-nosolr-title": "Reserca mìa disponìbiłe",
+	"tux-sst-nosolr-body": "Sta wiki no ła ga un servìsio de reserca de tradusion.",
+	"tux-sst-solr-offline-title": "Reserca mìa disponìbiłe",
+	"tux-sst-solr-offline-body": "El servìsio de reserca el xe tenporaneamente mìa disponìbiłe.",
+	"tux-sst-next": "Vanti ›",
+	"tux-sst-prev": "‹ Indrio",
+	"tux-sst-default": "Tradusion",
 	"tux-sst-translated": "Tradusion da $1",
-	"tux-sst-outdated": "Tradusion no rinovae da $1"
+	"tux-sst-untranslated": "Nissuna tradusion da $1",
+	"tux-sst-outdated": "Tradusion no rinovae da $1",
+	"tux-sst-ellipsis-untranslated": "Nissuna tradusion",
+	"tux-sst-ellipsis-outdated": "Tradusion sorpasà",
+	"tux-sst-link-all-match": "Domanda tute łe parołe sercà.",
+	"tux-sst-match-message": "Mostro łe tradusion che łe corisponde a cualsiasi de łe parołe sercà. $1",
+	"tux-sst-case-sensitive": "Distingui maiùscołe e minùscołe",
+	"tux-sst-error-offset": "No se połe mostrar altri rizultati de reserca. Strenzi ła to reserca.",
+	"tux-sst-error-language": "Sta łéngua no ła se połe doparar co sto tipo de reserca.",
+	"tux-sst-error-unsupported-language": "Ła reserca in łéngua <code>$1</code> no ła xe suportà."
 }
