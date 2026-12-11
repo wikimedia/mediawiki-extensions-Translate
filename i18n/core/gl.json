@@ -313,6 +313,7 @@
 	"translate-import-err-gettext-parse-failed": "O ficheiro non é un ficheiro Gettext ben formado:\n$1",
 	"translate-import-err-invalid-encoding": "O ficheiro contén unha codificación UTF-8 que non é válida. Asegúrate de que o ficheiro estea gardado como UTF-8 antes de importalo.",
 	"translate-js-support-unsaved-warning": "Ten algunha tradución sen publicar.",
+	"translate-js-support-unsaved-warning-confirm": "Tes traducións sen publicar. Se continúas, perderalas. Queres continuar?",
 	"translate-documentation-language": "documentación das mensaxes",
 	"translate-searchprofile": "Traducións",
 	"translate-searchprofile-tooltip": "Procurar en todas as traducións",

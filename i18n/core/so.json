@@ -64,6 +64,7 @@
 	"translate-export-group-too-large": "Kooxda farriimaha ee la doortay aad bay u weyn tahay. Dooro koox farriimo oo leh wax ka yar $1 {{PLURAL:$1|farriin|farriimo}} ama la xiriir maamulaha turjumaadda si aad talo uga hesho.",
 	"translate-checks-parameters": "{{PLURAL:$2|Hal cabbir|Cabbirrada soo socda}} ayaa aan la isticmaalin:\n<strong>$1</strong>",
 	"translate-checks-parameters-unknown": "{{PLURAL:$2|Hal cabbir|Cabbirrada soo socda}} ayaa aan la aqoon:\n<strong>$1</strong>",
+	"translate-checks-page-variables": "{{PLURAL:$2|Doorsoomahan soo socda lama isticmaalin|Doorsoomayaashan soo socda lama isticmaalin}}:\n<strong>$1</strong>. Doorsoomayaasha waxaa lagu beddelaa nuxur kale marka bogga la soo bandhigo, sidaas darteed badanaa waa in loo daayaa sida ay yihiin.",
 	"translate-checks-balance": "Waxaa jira tiro aan is le’egayn oo {{PLURAL:$2|qawska|qowsyo}}:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links": "{{PLURAL:$2|Xiriiriyahan soo socda ayaa|Xiriiriyayaashan soo socda ayaa}} dhibaato leh:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links-missing": "{{PLURAL:$2|Xiriiriyahan soo socda ayaa|Xiriiriyayaashan soo socda ayaa}} maqan:\n<strong><nowiki>$1</nowiki></strong>",

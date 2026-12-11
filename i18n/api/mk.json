@@ -199,5 +199,6 @@
 	"apihelp-discouragetranslation-param-do": "Саканото дејство што треба да се изврши врз страницата.",
 	"apihelp-discouragetranslation-paramvalue-do-discourage": "Означување на страницата како непожелна, со што таа ќе биде скриена од списоците на страници за преведување.",
 	"apihelp-discouragetranslation-paramvalue-do-encourage": "Означување на страницата дека веќе не е непожелна, со што таа ќе се прикажува на списоците на страници за преведување.",
-	"apihelp-discouragetranslation-param-reason": "Дневнички опис што ќе се користи при пријава на [[Special:Log/pagetranslation]]"
+	"apihelp-discouragetranslation-param-reason": "Дневнички опис што ќе се користи при пријава на [[Special:Log/pagetranslation]]",
+	"apihelp-translate-edit-param-editorinterface": "Име на користениот уреднички посредник (како преведувач)"
 }

@@ -68,6 +68,7 @@
 	"translate-export-group-too-large": "Izbrana skupina sporočil je prevelika. Izberite skupino, ki ima manj kot $ {{PLURAL:$1|sporočilo|sporočili|sporočila|sporočil}} ali se posvetujte z administratorjem prevajanja.",
 	"translate-checks-parameters": "{{PLURAL:$2|Naslednji parameter ni uporabljen|Naslednja parametra nista uporabljena|Naslednji parametri niso uporabljeni}}:\n<strong>$1</strong>",
 	"translate-checks-parameters-unknown": "{{PLURAL:$2|Naslednji parameter je neznan|Naslednja parametra sta neznana|Naslednji parametri so neznani}}:\n<strong>$1</strong>",
+	"translate-checks-page-variables": "{{PLURAL:$2|Naslednja spremenljivka ni uporabljena|Naslednje spremenljivke niso uporabljene}}:\n<strong>$1</strong> Spremenljivke zamenja druga vsebina, ko je prikazana stran, zato morajo običajno ostati, kakršne so.",
 	"translate-checks-balance": "V sporočilu je neparno število {{PLURAL:$2|oklepajev}}:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links": "{{PLURAL:$2|Naslednja povezava je sporna|Naslednji povezavi sta sporni|Naslednje povezave so sporne}}:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links-missing": "{{PLURAL:$2|Naslednja povezava manjka|Naslednji povezavi manjkata|Naslednje povezave manjkajo}}:\n<strong><nowiki>$1</nowiki></strong>",

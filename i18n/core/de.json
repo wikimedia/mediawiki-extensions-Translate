@@ -85,6 +85,7 @@
 	"translate-export-group-too-large": "Die gewählte Nachrichtengruppe ist zu groß. Wähle eine Nachrichtengruppe, die weniger als $1 {{PLURAL:$1|Nachricht|Nachrichten}} enthält, oder bitte einen Übersetzungsadministrator um Rat.",
 	"translate-checks-parameters": "{{PLURAL:$2|Der folgende Parameter wird|Die folgenden Parameter werden}} nicht benutzt:\n<strong>$1</strong>",
 	"translate-checks-parameters-unknown": "{{PLURAL:$2|Der folgende Parameter ist|Die folgenden Parameter sind}} unbekannt:\n<strong>$1</strong>",
+	"translate-checks-page-variables": "{{PLURAL:$2|Die folgende Variable wird|Die folgenden Variablen werden}} nicht verwendet:\n<strong>$1</strong>. Variablen werden bei der Anzeige der Seite durch andere Inhalte ersetzt, daher sollten sie in der Regel unverändert bleiben.",
 	"translate-checks-balance": "Die {{PLURAL:$2|folgende Klammersetzung ist|folgenden Klammersetzungen sind}} nicht ausgeglichen:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links": "{{PLURAL:$2|Der folgende Link ist|Die folgenden $2 Links sind}} problematisch:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links-missing": "{{PLURAL:$2|Der folgende Link fehlt|Die folgenden $2 Links fehlen}}:\n<strong><nowiki>$1</nowiki></strong>",
