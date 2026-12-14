@@ -73,6 +73,7 @@
 	"translate-export-group-too-large": "Den valgte beskedgruppe er for stor. Vælg en beskedgruppe, der har færre end $1 {{PLURAL:$1| besked|beskeder}}, eller kontakt oversættelsesadministratoren for at få råd.",
 	"translate-checks-parameters": "Følgende {{PLURAL:$2|parameter|parametre}} bruges ikke:\n<strong>$1</strong>",
 	"translate-checks-parameters-unknown": "Følgende {{PLURAL:$2|parameter er ukendt|parametre er ukendte}}:\n<strong>$1</strong>",
+	"translate-checks-page-variables": "Følgende {{PLURAL:$2|variabel er|variabler er}} bruges ikke:\n<strong>$1</strong>. Variabler erstattes med andet indhold, når siden vises, så normalt bør de bevares, som de er.",
 	"translate-checks-balance": "Der er et ulige antal {{PLURAL:$2|parenteser|parenteser}}:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links": "Følgende {{PLURAL:$2|henvisning er problematisk|$2 henvisninger er problematiske}}:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links-missing": "Følgende {{PLURAL:$2|henvisning|$2 henvisninger}} mangler:\n<strong><nowiki>$1</nowiki></strong>",

@@ -120,6 +120,7 @@
 	"translate-export-group-too-large": "选择的消息组太大。选择少于$1{{PLURAL:$1|个消息}}的消息组或联系翻译管理员寻求建议。",
 	"translate-checks-parameters": "以下$2个参数未使用：<strong>$1</strong>",
 	"translate-checks-parameters-unknown": "以下为未知{{PLURAL:$2|参数}}：<strong>$1</strong>",
+	"translate-checks-page-variables": "以下{{PLURAL:$2|变量}}未使用：<strong>$1</strong>。当展示页面时，变量会被替换为其他内容，因此通常应保持原样。",
 	"translate-checks-balance": "有数量不均等的{{PLURAL:$2|括号}}：<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links": "以下$2个链接有问题：<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links-missing": "以下$2个链接丢失：<strong><nowiki>$1</nowiki></strong>",

@@ -68,6 +68,7 @@
 	"translate-export-group-too-large": "O grupo de mensaxes escollido é demasiado grande. Escolla un grupo de mensaxes que teña menos {{PLURAL:$1|dunha mensaxe|de $1 mensaxes}} ou póñase en contacto co administrador de traducións para obter máis información.",
 	"translate-checks-parameters": "{{PLURAL:$2|Non se emprega o seguinte parámetro|Non se empregan os seguintes parámetros}}:\n<strong>$1</strong>",
 	"translate-checks-parameters-unknown": "{{PLURAL:$2|Descoñécese o seguinte parámetro|Descoñécense os seguintes parámetros}}:\n<strong>$1</strong>",
+	"translate-checks-page-variables": "{{PLURAL:$2|A seguinte variable non se usa|As seguintes variables non se usan}}:\n<strong>$1</strong>. As variables substitúense por outro contido cando se mostra a páxina, polo que normalmente deberían manterse como están.",
 	"translate-checks-balance": "Hai unha cantidade irregular de {{PLURAL:$2|parénteses|parénteses}}:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links": "{{PLURAL:$2|A seguinte ligazón é problemática|As seguintes ligazóns son problemáticas}}:\n<strong><nowiki>$1</nowiki></strong>",
 	"translate-checks-links-missing": "{{PLURAL:$2|Falta a seguinte ligazón|Faltan as seguintes $2 ligazóns}}:\n<strong><nowiki>$1</nowiki></strong>",
