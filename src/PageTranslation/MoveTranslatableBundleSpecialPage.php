@@ -59,6 +59,13 @@ class MoveTranslatableBundleSpecialPage extends UnlistedSpecialPage {
 	}
 
 	/** @inheritDoc */
+	public function prefixSearchSubpages( $search, $limit, $offset ): array {
+		// Give the same suggestions as the core page that this page replaces
+		$movePage = $this->objectFactory->createObject( $this->movePageSpec );
+		return $movePage->prefixSearchSubpages( $search, $limit, $offset );
+	}
+
+	/** @inheritDoc */
 	public function execute( $par ) {
 		$request = $this->getRequest();
 
