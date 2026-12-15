@@ -5,7 +5,8 @@
 			"Omshivaprakash",
 			"Rakshika",
 			"VASANTH S.N.",
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
 	"pagetranslation": "ಪುಟ ಅನುವಾದ",
@@ -25,11 +26,14 @@
 	"tpt-aggregategroup-save": "ಉಳಿಸಿ",
 	"tpt-aggregategroup-new-name": "ಹೆಸರು:",
 	"tpt-aggregategroup-update": "ಉಳಿಸಿ",
+	"tpt-aggregategroup-update-cancel": "ರದ್ದುಮಾಡಿ",
 	"pt-movepage-current": "ಪ್ರಸಕ್ತ ಹೆಸರು:",
 	"pt-movepage-new": "ಹೊಸ ಹೆಸರು:",
 	"pt-movepage-reason": "ಕಾರಣ:",
 	"pt-deletepage-current": "ಪುಟದ ಹೆಸರು:",
 	"pt-deletepage-reason": "ಕಾರಣ :",
 	"pt-deletepage-list-translation": "ಭಾಷಾಂತರ ಪುಟಗಳು",
-	"pm-savepages-button-label": "ಉಳಿಸಿ"
+	"pm-savepages-button-label": "ಉಳಿಸಿ",
+	"pm-cancel-button-label": "ರದ್ದುಮಾಡಿ",
+	"pp-cancel-button-label": "ರದ್ದುಮಾಡಿ"
 }
