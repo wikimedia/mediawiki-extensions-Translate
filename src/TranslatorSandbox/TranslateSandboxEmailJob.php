@@ -4,6 +4,7 @@ declare( strict_types = 1 );
 namespace MediaWiki\Extension\Translate\TranslatorSandbox;
 
 use MediaWiki\JobQueue\Job;
+use MediaWiki\Mail\MailAddress;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
 
@@ -21,12 +22,12 @@ class TranslateSandboxEmailJob extends Job {
 		$status = MediaWikiServices::getInstance()
 			->getEmailer()
 			->send(
-				[ $this->params['to'] ],
-				$this->params['from'],
+				[ new MailAddress( $this->params['to'], $this->params['toName'], $this->params['toRealName'] ) ],
+				new MailAddress( $this->params['from'] ),
 				$this->params['subj'],
 				$this->params['body'],
 				null,
-				[ 'replyTo' => $this->params['replyto'] ]
+				[ 'replyTo' => new MailAddress( $this->params['replyto'] ) ]
 			);
 
 		return $status->isOK();

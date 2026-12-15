@@ -281,11 +281,15 @@ class TranslateSandbox {
 			$sender->getName()
 		)->inLanguage( $targetLang )->text();
 
+		$to = MailAddress::newFromUser( $target );
+		// Job params must not contain objects; the job queue unserializes without classes
 		$params = [
 			'user' => $target->getId(),
-			'to' => MailAddress::newFromUser( $target ),
-			'from' => new MailAddress( $emergencyContact ),
-			'replyto' => new MailAddress( $emergencyContact ),
+			'to' => $to->address,
+			'toName' => $to->name,
+			'toRealName' => $to->realName,
+			'from' => $emergencyContact,
+			'replyto' => $emergencyContact,
 			'subj' => $subject,
 			'body' => $body,
 			'emailType' => $type,
