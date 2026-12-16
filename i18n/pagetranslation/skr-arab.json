@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Saraiki",
+			"Tauqeerkhansurani",
 			"Umar Shahid"
 		]
 	},
@@ -31,5 +32,6 @@
 	"pp-page-does-not-exist": "ورقہ $1 موجود کائنی۔",
 	"tpt-generic-button": "تصدیق",
 	"tpt-general-area-header": "عمومی علاقہ",
-	"tpt-manage-message-group-subscriptions-raw-titles": "گروپس:"
+	"tpt-manage-message-group-subscriptions-raw-titles": "گروپس:",
+	"translate-category-summary": "[[$1]] تے ورتی ونکی دا ترجمہ خودکار طور تے بݨایا ویندا پئے"
 }
