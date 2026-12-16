@@ -206,7 +206,7 @@
 	"translate-translations-last-edit": "$2 $1",
 	"translate-translations-status-header": "Status",
 	"translate-translations-status-outdated": "Zdezaktualizowane",
-	"languagestats": "Statystyka językowa",
+	"languagestats": "Statystyki języka",
 	"languagestats-summary": "Strona pokazuje statystyki tłumaczeń dla wszystkich grup komunikatów we wskazanym języku.",
 	"messagegroupstats-summary": "Ta strona pokazuje statystyki grupy komunikatów.",
 	"languagestats-stats-for": "Statystyki tłumaczenia na język $1 ($2).",
