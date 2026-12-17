@@ -375,8 +375,8 @@
 	}
 
 	function sortLanguages( languageA, languageB ) {
-		var languageNameA = mw.config.get( 'wgULSLanguages' )[ languageA ] || languageA,
-			languageNameB = mw.config.get( 'wgULSLanguages' )[ languageB ] || languageB;
+		var languageNameA = mw.config.get( 'wgTranslateLanguages' )[ languageA ] || languageA,
+			languageNameB = mw.config.get( 'wgTranslateLanguages' )[ languageB ] || languageB;
 
 		return languageNameA.localeCompare( languageNameB );
 	}
@@ -386,7 +386,7 @@
 	}
 
 	function getLanguageLabel( languageCode ) {
-		return mw.config.get( 'wgULSLanguages' )[ languageCode ] || languageCode;
+		return mw.config.get( 'wgTranslateLanguages' )[ languageCode ] || languageCode;
 	}
 
 	// Build a selected box to show the selected items

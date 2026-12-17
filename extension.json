@@ -853,6 +853,10 @@
 			]
 		},
 		"ext.translate.cleanchanges": {
+			"dependencies": [
+				"ext.translate.base",
+				"ext.translate.languages"
+			],
 			"packageFiles": [
 				"resources/src/ext.translate.cleanchanges/index.js"
 			],
@@ -1139,6 +1143,7 @@
 				"resources/css/ext.translate.language.selector.less"
 			],
 			"dependencies": [
+				"ext.translate.languages",
 				"ext.translate.editor",
 				"ext.translate.messagetable",
 				"ext.uls.mediawiki",
@@ -1288,6 +1293,8 @@
 		"ext.translate.special.managetranslatorsandbox": {
 			"scripts": "resources/js/ext.translate.special.managetranslatorsandbox.js",
 			"dependencies": [
+				"ext.translate.base",
+				"ext.translate.languages",
 				"ext.uls.mediawiki",
 				"mediawiki.api",
 				"mediawiki.jqueryMsg",

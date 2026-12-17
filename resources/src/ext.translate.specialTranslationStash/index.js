@@ -216,7 +216,10 @@ $( function () {
 		$editor.find( 'a' ).prop( 'target', '_blank' );
 	} );
 
+	var languages = mw.config.get( 'wgTranslateLanguages' );
+	mw.translate.addExtraLanguagesToLanguageData( languages, [ 'SP' ] );
 	$ulsTrigger.uls( {
+		languages: languages,
 		ulsPurpose: 'translate-special-translationstash',
 		onSelect: function ( languageCode ) {
 			var languageDetails = mw.translate.getLanguageDetailsForHtml( languageCode );

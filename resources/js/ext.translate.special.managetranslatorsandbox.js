@@ -587,7 +587,10 @@
 
 		languageFilter.$selector.after( $clearButton );
 		// Activate language selector
+		var languages = mw.config.get( 'wgTranslateLanguages' );
+		mw.translate.addExtraLanguagesToLanguageData( languages, [ 'SP' ] );
 		languageFilter.$selector.uls( {
+			languages: languages,
 			onSelect: function ( language ) {
 				languageFilter.$selector
 					.removeClass( 'unselected' )
