@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"translate-taction-translate": "ترجمہ کرو",
@@ -23,6 +24,7 @@
 	"translate-translations-fieldset-title": "سنیہا",
 	"translate-translations-messagename": "ناں:",
 	"translate-translations-project": "منصوبہ:",
+	"translate-translations-history-short": "ت",
 	"languagestats": "لسانی شماریات",
 	"languagestats-summary": "ایں ورقے وچ زبان دے سارے سنیہا گروپاں دی ترجمہ شماریات درج ہے۔",
 	"translate-langstats-expand": "ودھاؤ",
@@ -77,6 +79,7 @@
 	"tux-editor-message-tools-translations": "سارے ترجمے",
 	"tux-editor-loading": "لوڈ تھیندا پئے۔۔۔",
 	"specialpages-group-translation": "ترجمہ",
+	"echo-category-title-translate-message-group-subscription": "قابل ترجمہ سنیہا گروہ سبسکرپشناں",
 	"tpt-cleanchanges-language": "زبان:",
 	"tpt-cleanchanges-language-na": "یکے"
 }
