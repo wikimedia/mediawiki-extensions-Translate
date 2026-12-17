@@ -277,8 +277,6 @@
 			disablelimitreport: true,
 			disableeditsection: true
 		} ).done( function ( parsedDescription ) {
-			// The parsed text is returned in a <p> tag,
-			// so it's removed here.
 			$description.html( parsedDescription );
 		} ).fail( function () {
 			$description.empty();
