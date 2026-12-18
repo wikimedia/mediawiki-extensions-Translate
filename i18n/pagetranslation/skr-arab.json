@@ -2,7 +2,8 @@
 	"@metadata": {
 		"authors": [
 			"Saraiki",
-			"Umar Shahid"
+			"Umar Shahid",
+			"Tauqeerkhansurani"
 		]
 	},
 	"tpt-select-prioritylangs-reason": "سبب",
@@ -31,5 +32,6 @@
 	"pp-page-does-not-exist": "ورقہ $1 موجود کائنی۔",
 	"tpt-general-area-header": "عمومی علاقہ",
 	"tpt-generic-button": "تصدیق",
-	"tpt-manage-message-group-subscriptions-raw-titles": "گروپس:"
+	"tpt-manage-message-group-subscriptions-raw-titles": "گروپس:",
+	"translate-category-summary": "[[$1]] تے ورتی ونکی دا ترجمہ خودکار طور تے بݨایا ویندا پئے"
 }

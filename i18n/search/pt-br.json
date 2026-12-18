@@ -6,7 +6,8 @@
 			"Eduardoaddad",
 			"Felipe L. Ewald",
 			"Luckas",
-			"TheEduGobi"
+			"TheEduGobi",
+			"Fúlvio"
 		]
 	},
 	"searchtranslations": "Pesquisar traduções",
@@ -14,7 +15,7 @@
 	"tux-sst-view-foreign": "Ver em $1",
 	"tux-sst-search": "Pesquisar",
 	"tux-sst-search-ph": "Pesquisar traduções",
-	"tux-sst-search-info": "Use operators <code>language:</code> ou <code>group:</code>  para qualificar mais critérios de pesquisa",
+	"tux-sst-search-info": "Use os operadores <code>language:</code> ou <code>group:</code> para qualificar ainda mais os critérios de pesquisa",
 	"tux-sst-count": "{{PLURAL:$1|Um resultado encontrado|$1 resultados encontrados}}",
 	"tux-sst-facet-language": "Idiomas",
 	"tux-sst-facet-group": "Grupos de mensagens",
