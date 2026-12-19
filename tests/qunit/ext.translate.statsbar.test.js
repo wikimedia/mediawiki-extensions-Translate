@@ -55,4 +55,35 @@
 		} );
 		assert.true( this.loadStats.notCalled, 'Statistics are not requested for dynamic groups' );
 	} );
+
+	QUnit.test( 'A statsbar replaced while loading does not add a second bar', function ( assert ) {
+		const pending = [];
+		this.loadStats.callsFake( () => {
+			const deferred = $.Deferred();
+			pending.push( deferred );
+			return deferred.promise();
+		} );
+		const options = {
+			language: 'nl',
+			group: 'page-Example',
+			onlyLoadCurrentGroupData: true
+		};
+
+		// The message table resets its statsbar like this when the filter
+		// changes, which can happen before the first one has loaded.
+		const $container = $( '<div>' ).languagestatsbar( options );
+		$container.empty().removeData().languagestatsbar( options );
+
+		mw.translate.languagestats.nl = [ {
+			group: 'page-Example',
+			total: 4,
+			translated: 2,
+			proofread: 1,
+			fuzzy: 0
+		} ];
+		pending.forEach( ( deferred ) => deferred.resolve() );
+
+		assert.strictEqual( pending.length, 2, 'Statistics are requested by both statsbars' );
+		assert.strictEqual( $container.find( '.tux-statsbar' ).length, 1, 'Only one statsbar is rendered' );
+	} );
 }() );

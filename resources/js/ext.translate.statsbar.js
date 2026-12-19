@@ -85,6 +85,14 @@
 		},
 
 		render: function () {
+			// The container can be given a new statsbar while this one is still
+			// loading its statistics (the message table resets its bar when the
+			// filter changes). Do not add a second bar in that case.
+			var current = this.$container.data( 'languagestatsbar' );
+			if ( current && current !== this ) {
+				return;
+			}
+
 			this.$statsBar = $( '<div>' )
 				.addClass( 'tux-statsbar' )
 				.data( 'group', this.group );
