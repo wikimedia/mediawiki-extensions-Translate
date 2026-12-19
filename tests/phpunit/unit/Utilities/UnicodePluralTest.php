@@ -92,6 +92,12 @@ class UnicodePluralTest extends MediaWikiUnitTestCase {
 
 	public static function provideUnflatten() {
 		yield [
+			[ 'one' => 'a %{date}', 'other' => 'b %{date}' ],
+			'{{PLURAL|one=a %{date}|b %{date}}}',
+			[ 'one', 'other' ],
+		];
+
+		yield [
 			[ 'other' => 'Hei' ],
 			'Hei',
 			[ 'other' ]

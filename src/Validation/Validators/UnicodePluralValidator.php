@@ -43,7 +43,9 @@ class UnicodePluralValidator implements MessageValidator {
 			$issues->add( $issue );
 		} elseif ( $presence === 'ok' ) {
 			[ $msgcode, $actualKeywords ] = $this->pluralFormCheck( $translation, $expectedKeywords );
-			if ( $msgcode === 'invalid' ) {
+			if ( $msgcode === 'syntax' ) {
+				$issues->add( new ValidationIssue( 'plural', 'syntax', 'translate-checks-unicode-plural-syntax' ) );
+			} elseif ( $msgcode === 'invalid' ) {
 				$formatter = static fn ( string $x ) => [ $x, '…' ];
 				$expectedExample = UnicodePlural::flattenList(
 					array_map( $formatter, $expectedKeywords ?? UnicodePlural::KEYWORDS )
@@ -86,7 +88,10 @@ class UnicodePluralValidator implements MessageValidator {
 	}
 
 	private function pluralFormCheck( string $text, ?array $expectedKeywords ): array {
-		[ , $instanceMap ] = UnicodePlural::parsePluralForms( $text );
+		[ $template, $instanceMap ] = UnicodePlural::parsePluralForms( $text );
+		if ( UnicodePlural::hasPlural( $template ) ) {
+			return [ 'syntax', [] ];
+		}
 
 		foreach ( $instanceMap as $forms ) {
 			$actualKeywords = [];

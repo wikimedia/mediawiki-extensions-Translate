@@ -104,7 +104,9 @@ class UnicodePlural {
 		$pre = preg_quote( self::PRE, '/' );
 		$post = preg_quote( self::POST, '/' );
 
-		$ok = preg_match_all( "/$pre(.*)$post/Us", $text, $m );
+		// Consume Ruby variables atomically so the brace in %{date} cannot close the plural.
+		// Stop at another opener so an unclosed plural remains visible in the template.
+		$ok = preg_match_all( "/$pre((?>%\\{\\w+\\}|(?!$pre).)*?)$post/s", $text, $m );
 		if ( $ok === false ) {
 			throw new RuntimeException( "Plural regular expression failed for text: $text" );
 		}

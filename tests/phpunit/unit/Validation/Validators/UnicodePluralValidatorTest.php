@@ -65,5 +65,42 @@ class UnicodePluralValidatorTest extends BaseValidatorTestCase {
 			'Fewer plural forms are not an issue for languages without plural rules',
 			'x-unknown'
 		];
+
+		yield [
+			'{{PLURAL|one=%{count} contribution in the last year|%{count} contributions in the last year}}',
+			'{{PLURAL|one=%{count} укладзена летась}',
+			[ 'syntax' ],
+			'Missing closing brace without known plural rules',
+			'be-tarask'
+		];
+
+		yield [
+			'{{PLURAL|one=%{count} contribution on %{date}|%{count} contributions on %{date}}}',
+			'{{PLURAL|one=%{count} укладзена %{date}}',
+			[ 'syntax' ],
+			'A variable closing brace cannot close the plural',
+			'be-tarask'
+		];
+
+		yield [
+			'{{PLURAL|one=a|b}}',
+			'{{PLURAL|one=a|b}} {{PLURAL|one=c|d}',
+			[ 'syntax' ],
+			'A valid plural does not hide an unclosed plural'
+		];
+
+		yield [
+			'{{PLURAL|one=a|b}}',
+			'{{PLURAL|one=a|b} {{PLURAL|one=c|d}}',
+			[ 'syntax' ],
+			'An unclosed plural cannot consume the next plural'
+		];
+
+		yield [
+			'{{PLURAL|one=a|b}}',
+			'{{PLURAL|one=a %{date}|b %{date}}}',
+			[],
+			'A variable can end the last plural form'
+		];
 	}
 }
