@@ -348,7 +348,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "已更新您的訂閱清單。",
 	"tpt-manage-message-group-subscriptions-raw-added": "已新增{{PLURAL:$1|$1個}}訊息群組訂閱。",
 	"tpt-manage-message-group-subscriptions-raw-removed": "已移除{{PLURAL:$1|$1個}}訊息群組訂閱。",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "您的訂閱清單已更新。",
 	"tpt-manage-message-group-subscriptions-too-many": "您的訂閱清單已更新。訊息群組太多，無法顯示。",
 	"tpt-manage-message-group-subscriptions-normal-done": "已從訂閱清單中移除{{PLURAL:$1|$1個}}訊息群組：",
 	"tpt-manage-message-group-subscriptions-raw-titles": "群組：",

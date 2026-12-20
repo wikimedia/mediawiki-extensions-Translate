@@ -323,7 +323,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Tu abonamentos ha essite actualisate.",
 	"tpt-manage-message-group-subscriptions-raw-added": "$1 abonamento{{PLURAL:$1||s}} ha essite addite.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "$1 abonamento{{PLURAL:$1||s}} ha essite removite.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Tu abonamentos ha essite actualisate.",
 	"tpt-manage-message-group-subscriptions-too-many": "Tu abonamentos ha essite actualisate. Il ha troppo de gruppos pro monstrar los hic.",
 	"tpt-manage-message-group-subscriptions-normal-done": "$1 gruppo{{PLURAL:$1||s}} de messages ha essite removite de tu abonamentos:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Gruppos:",

@@ -316,7 +316,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Rukunnadaada waa la cusboonaysiiyay.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|1 rukumasho ayaa|$1 rukumasho ayaa}} lagu daray.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|1 rukumasho ayaa|$1 rukumasho ayaa}} laga saaray.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Rukunnadaada waa la cusboonaysiiyay.",
 	"tpt-manage-message-group-subscriptions-too-many": "Rukunnadaada waa la cusboonaysiiyay. Waxaa jira kooxo aad u badan oo halkan lagu soo bandhigi karo.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1 koox fariimo ayaa|$1 kooxo fariimo ayaa}} laga saaray rukunnadaada:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Kooxaha:",
