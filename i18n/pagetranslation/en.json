@@ -341,7 +341,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Your subscriptions have been updated.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|1 subscription has|$1 subscription have}} been added.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|1 subscription has|$1 subscriptions have}} been removed.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Your subscriptions have been updated.",
 	"tpt-manage-message-group-subscriptions-too-many": "Your subscriptions have been updated. There are too many groups to display here.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1 message group was|$1 message groups were}} removed from your subscriptions:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Groups:",

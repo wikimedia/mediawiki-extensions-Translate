@@ -370,7 +370,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Vos abonnements ont été mis à jour.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|Un abonnement a été ajouté|$1 abonnements ont été ajoutés}}.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|Un abonnement a été supprimé|$1 abonnements ont été supprimés}}.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Vos abonnements ont été mis à jour.",
 	"tpt-manage-message-group-subscriptions-too-many": "Vos abonnements ont été mis à jour. Il y a trop de groupes pour les afficher ici.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|Un groupe de messages a été supprimé|$1 groupes de messages ont été supprimés}} de vos abonnements :",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Groupes :",

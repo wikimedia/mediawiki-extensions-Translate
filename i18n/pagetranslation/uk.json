@@ -351,7 +351,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Ваші підписки оновлено.",
 	"tpt-manage-message-group-subscriptions-raw-added": "Додано {{PLURAL:$1|1 підписку|$1 підписки|$1 підписок}}.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "Прибрано {{PLURAL:$1|1 підписку|$1 підписки|$1 підписок}}.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Ваші підписки оновлено.",
 	"tpt-manage-message-group-subscriptions-too-many": "Ваші підписки оновлено. Забагато груп для відображення тут.",
 	"tpt-manage-message-group-subscriptions-normal-done": "З ваших підписок прибрано {{PLURAL:$1|1 групу|$1 групи|$1 груп}} повідомлень:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Групи:",

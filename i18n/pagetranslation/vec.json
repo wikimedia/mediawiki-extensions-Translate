@@ -335,7 +335,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Łe to iscrision łe xe stà ajornà.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|1 iscrision ła xe stà zontà|$1 iscrision łe xe stà zontà}}.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|1 iscrision ła xe stà cavà via|$1 iscrision łe xe stà cavà via}}.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Łe to iscrision łe xe stà ajornà.",
 	"tpt-manage-message-group-subscriptions-too-many": "Łe to iscrision łe xe stà ajornà. Ghe xe masa grupi par mostrarli qua.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1 grupo de mesaji el xe stà cavà via|$1 grupi de mesaji i xe stà cavà via}} da łe to iscrision:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Grupi:",

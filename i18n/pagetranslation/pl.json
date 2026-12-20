@@ -342,7 +342,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Twoje subskrypcje zostały zaktualizowane.",
 	"tpt-manage-message-group-subscriptions-raw-added": "Dodano {{PLURAL:$1|1 subskrypcję|$1 subskrypcji}}.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "Usunięto {{PLURAL:$1|1 subskrypcję|$1 subskrypcji}}.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Twoje subskrypcje zostały zaktualizowane.",
 	"tpt-manage-message-group-subscriptions-too-many": "Twoje subskrypcje zostały zaktualizowane. Jest zbyt wiele grup, aby je tutaj wyświetlić.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1 grupa komunikatów została usunięta|$1 grupy komunikatów zostały usunięte|$1 grup komunikatów zostało usuniętych}} z Twoich subskrypcji:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Grupy:",

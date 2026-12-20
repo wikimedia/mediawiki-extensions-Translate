@@ -308,7 +308,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "As suas subscrições foram atualizadas.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|1 subscrição foi adicionada|$1 subscrições foram adicionadas}}.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|Foi removida uma subscrição|Foram removidas $1 subscrições}}.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "As suas subscrições foram atualizadas.",
 	"tpt-manage-message-group-subscriptions-too-many": "As suas subscrições foram atualizadas. Há demasiados grupos para exibir aqui.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1 grupo de mensagens foi removido|$1 grupos de mensagens foram removidos}} das suas subscrições:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Grupos:",
