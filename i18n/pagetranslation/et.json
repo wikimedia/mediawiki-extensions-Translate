@@ -171,7 +171,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Sinu tellimused on uuendatud.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|1 tellimus|$1 tellimust}} on lisatud.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|1 tellimus|$1 tellimust}} on eemaldatud.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Sinu tellimused on uuendatud.",
 	"tpt-manage-message-group-subscriptions-too-many": "Sinu tellimused on uuendatud. Siin kuvamiseks on rühmi liiga palju.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1 sõnumirühm|$1 sõnumirühma}} eemaldati sinu tellimuste hulgast:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Rühmad:",

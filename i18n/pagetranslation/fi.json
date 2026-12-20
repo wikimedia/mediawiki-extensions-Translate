@@ -296,7 +296,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Tilauksesi on päivitetty.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|1 tilaus|$1 tilausta}} on lisätty.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|1 tilaus|$1 tilausta}} on poistettu.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Tilauksesi on päivitetty.",
 	"tpt-manage-message-group-subscriptions-too-many": "Tilauksesi on päivitetty. Ryhmiä on liian monta tässä näytettäväksi.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1 viestiryhmä|$1 viestiryhmää}} poistettiin tilauksistasi:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Ryhmät:",

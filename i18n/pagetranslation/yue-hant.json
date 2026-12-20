@@ -325,7 +325,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "你嘅訂閱已經更新咗。",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|$1個訂閱已經}}加入咗。",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|$1個訂閱已經}}被剷走咗。",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "你嘅訂閱已經更新咗。",
 	"tpt-manage-message-group-subscriptions-too-many": "你嘅訂閱已經更新咗。呢度有太多群組唔可以顯示。",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|$1個訊息群組}}喺你嘅訂閱入面剷走咗：",
 	"tpt-manage-message-group-subscriptions-raw-titles": "群組：",

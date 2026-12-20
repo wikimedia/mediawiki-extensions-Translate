@@ -336,7 +336,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Вашите претплати се подновени.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|Додадена е 1 претплата|Доадени се $1 претплати}}.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|Отстранета е 1 претплата|Отстранети се $1 претплати}}.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Вашите претплати се подновени.",
 	"tpt-manage-message-group-subscriptions-too-many": "Вашите претплати се подновени. Има премногу групи за да можат тука да се прикажат.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|Отстранета е 1 група пораки|Отстранети се $1 групи пораки}} removed од вашите претплати:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Групи:",

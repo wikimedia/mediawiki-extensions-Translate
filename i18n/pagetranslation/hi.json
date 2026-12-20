@@ -302,7 +302,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "आपकी सदस्यताएँ अपडेट कर दी गई हैं।",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|1 सदस्यता|$1 सदस्यताएँ}} जोड़ दी गई {{PLURAL:$1|है|हैं}}।",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|1 सदस्यता|$1 सदस्यताएँ}} हटा दी गई {{PLURAL:$1|है|हैं}}।",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "आपकी सदस्यताएँ अपडेट कर दी गई हैं।",
 	"tpt-manage-message-group-subscriptions-too-many": "आपकी सदस्यताएँ अपडेट कर दी गई हैं। यहाँ पर दिखाने के लिए कुछ ज़्यादा ही समूह हैं।",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1 संदेश समूह|$1 संदेश समूह}} आपकी सदस्यताओं से हटा दी गई {{PLURAL:$1|है|हैं}}।",
 	"tpt-manage-message-group-subscriptions-raw-titles": "समूह:",

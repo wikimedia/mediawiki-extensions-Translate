@@ -351,7 +351,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "구독이 업데이트되었습니다.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|$1개 구독}}이 추가되었습니다.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|$1개 구독}}이 제거되었습니다.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "구독이 업데이트되었습니다.",
 	"tpt-manage-message-group-subscriptions-too-many": "구독이 업데이트되었습니다. 여기에 표시할 그룹이 너무 많습니다.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|$1개 메시지 그룹}}이 구독에서 제거되었습니다:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "그룹:",

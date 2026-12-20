@@ -347,7 +347,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Deine Abonnements wurden aktualisiert.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|1 Abonnement wurde|$1 Abonnement wurden}} hinzugefügt.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|1 Abonnement wurde|$1 Abonnements wurden}} entfernt.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Deine Abonnements wurden aktualisiert.",
 	"tpt-manage-message-group-subscriptions-too-many": "Deine Abonnements wurden aktualisiert. Es gibt zu viele Gruppen, um sie hier anzuzeigen.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1 Nachrichtengruppe wurde|$1 Nachrichtengruppen wurden}} aus deinen Abonnements entfernt:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Gruppen:",
