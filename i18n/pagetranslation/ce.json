@@ -323,7 +323,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Хьан тӀейазбаларш карладаьхна.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|1 тӀейазбалар}} тӀетоьхна.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|1 тӀейазбалар}} дӀайаьккхина.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Хьан тӀейазбаларш карладаьхна.",
 	"tpt-manage-message-group-subscriptions-too-many": "Хьан тӀейазбаларш карладаьхна. Кхузахь гайта тӀехь дукха тобанаш йу.",
 	"tpt-manage-message-group-subscriptions-normal-done": "Хьан тӀейазбаларшкара хаамийн {{PLURAL:$1|тоба дӀайаьккхина}}:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Тобанаш:",

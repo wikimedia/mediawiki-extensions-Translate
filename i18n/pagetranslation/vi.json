@@ -272,7 +272,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Danh sách theo dõi của bạn đã được cập nhật.",
 	"tpt-manage-message-group-subscriptions-raw-added": "Đã thêm {{PLURAL:$1|1|$1}} nhóm thông điệp vào danh sách theo dõi.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "Đã xóa {{PLURAL:$1|1|$1}} nhóm thông điệp khỏi danh sách theo dõi.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Danh sách theo dõi của bạn đã được cập nhật.",
 	"tpt-manage-message-group-subscriptions-too-many": "Danh sách theo dõi của bạn đã được cập nhật. Không thể hiển thị vì có quá nhiều nhóm.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1|$1}} nhóm thông điệp đã bị xóa khỏi danh sách theo dõi của bạn:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Nhóm:",

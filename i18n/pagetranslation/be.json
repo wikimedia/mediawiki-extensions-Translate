@@ -330,7 +330,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Вашы падпіскі абноўлены.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|Дададзена $1 падпіска|Дададзены $1 падпіскі|Дададзена $1 падпісак}}.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|Выдалена $1 падпіска|Выдалены $1 падпіскі|Выдалена $1 падпісак}}.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Вашы падпіскі абноўлены.",
 	"tpt-manage-message-group-subscriptions-too-many": "Вашы падпіскі абноўлены. Ёсць занадта шмат груп для адлюстравання тут.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|$1 група паведамленняў была|$1 групы паведамленняў былі|$1 групaў паведамленняў былі}} выдалены з вашых падпісак:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Групы:",

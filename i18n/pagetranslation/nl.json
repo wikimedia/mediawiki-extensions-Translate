@@ -343,7 +343,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Uw abonnementen zijn bijgewerkt.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|Eén abonnement is|$1 abonnementen zijn}} toegevoegd.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|Eén abonnement is|$1 abonnementen zijn}} verwijderd.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Uw abonnementen zijn bijgewerkt.",
 	"tpt-manage-message-group-subscriptions-too-many": "Uw abonnementen zijn bijgewerkt. Er zijn te veel groepen om hier weer te geven.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|Eén berichtengroep is|$1 berichtengroepen zijn}} uit uw abonnementen verwijderd:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Groepen:",

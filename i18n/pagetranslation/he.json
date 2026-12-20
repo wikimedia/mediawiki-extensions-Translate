@@ -338,7 +338,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "המינויים שלך עודכנו.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|נוסף מינוי אחד|נוספו $1 מינויים}}",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|הוסר מינוי אחד|הוסרו $1 מינויים}}",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "המינויים שלך עודכנו.",
 	"tpt-manage-message-group-subscriptions-too-many": "המינויים שלך עודכנו. יש יותר מדי קבוצות ולא ניתן להציגן כאן.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|קבוצת הודעות אחת הוסרה|$1 קבוצות הודעות הוסרו}} מהמינויים שלך:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "קבוצות:",

@@ -252,7 +252,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Är Abonnementer goufen aktualiséiert.",
 	"tpt-manage-message-group-subscriptions-raw-added": "Et {{PLURAL:$1|gouf 1 Abonnement|goufen $1 Abonnementer}} derbäigesat.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "Et {{PLURAL:$1|gouf 1 Abonnement|goufen $1 Abonnementer}} ewechgeholl.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Är Abonnementer goufen aktualiséiert.",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Gruppen:",
 	"tpt-manage-message-group-subscriptions-normal-check-all": "Alles uwielen",
 	"tpt-manage-message-group-subscriptions-raw-submit": "Abonnementer aktualiséieren",

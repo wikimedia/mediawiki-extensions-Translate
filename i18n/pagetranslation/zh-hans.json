@@ -382,7 +382,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "已更新您的订阅。",
 	"tpt-manage-message-group-subscriptions-raw-added": "已添加{{PLURAL:$1|$1个订阅}}。",
 	"tpt-manage-message-group-subscriptions-raw-removed": "已移除{{PLURAL:$1|$1个订阅}}。",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "您的订阅已更新。",
 	"tpt-manage-message-group-subscriptions-too-many": "您的订阅已更新。消息组太多，无法显示。",
 	"tpt-manage-message-group-subscriptions-normal-done": "已从订阅中移除{{PLURAL:$1|$1个消息组}}。",
 	"tpt-manage-message-group-subscriptions-raw-titles": "组：",

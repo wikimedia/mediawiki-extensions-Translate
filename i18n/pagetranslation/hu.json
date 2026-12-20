@@ -330,7 +330,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "A feliratkozásaid frissítve.",
 	"tpt-manage-message-group-subscriptions-raw-added": "$1 {{PLURAL:$1|feliratkozás}} hozzáadva.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "$1 {{PLURAL:$1|feliratkozás}} eltávolítva.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "A feliratkozásaid frissítve.",
 	"tpt-manage-message-group-subscriptions-too-many": "A feliratkozásaid frissítve. Túl sok csoport van a megjelenítéshez.",
 	"tpt-manage-message-group-subscriptions-normal-done": "$1 {{PLURAL:$1|üzenetcsoport}} eltávolítva a feliratkozásaid közül:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Csoportok:",

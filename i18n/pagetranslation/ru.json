@@ -350,7 +350,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Ваши подписки обновлены.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|Добавлена $1 подписка|Добавлены $1 подписки|Добавлено $1 подписок}}.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|Удалена $1 подписка|Удалены $1 подписки|Удалено $1 подписок}}.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Ваши подписки обновлены.",
 	"tpt-manage-message-group-subscriptions-too-many": "Ваши подписки обновлены. Слишком много групп для отображения здесь.",
 	"tpt-manage-message-group-subscriptions-normal-done": "Из ваших подписок {{PLURAL:$1|была удалена одна группа|были удалены $1 группы|было удалено $1 групп}} сообщений:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Группы:",

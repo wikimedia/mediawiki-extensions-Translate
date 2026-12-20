@@ -332,7 +332,6 @@
 	"tpt-manage-message-group-subscriptions-raw-done": "Dine abonnementer er blevet opdateret.",
 	"tpt-manage-message-group-subscriptions-raw-added": "{{PLURAL:$1|1 abonnement er|$1 abonnementer er}} blevet tilføjet.",
 	"tpt-manage-message-group-subscriptions-raw-removed": "{{PLURAL:$1|1 abonnement er|$1 abonnementer er}} blevet fjernet.",
-	"tpt-manage-message-group-subscriptions-edit-too-many'": "Dine abonnementer er blevet opdateret.",
 	"tpt-manage-message-group-subscriptions-too-many": "Dine abonnementer er blevet opdateret. Der er for mange grupper til at vise dem her.",
 	"tpt-manage-message-group-subscriptions-normal-done": "{{PLURAL:$1|1 beskedgruppe blev| $1 beskedgrupper blev}} fjernet fra dine abonnementer:",
 	"tpt-manage-message-group-subscriptions-raw-titles": "Grupper:",
