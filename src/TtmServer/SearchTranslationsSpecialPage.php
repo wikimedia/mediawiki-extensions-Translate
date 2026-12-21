@@ -462,7 +462,8 @@ class SearchTranslationsSpecialPage extends SpecialPage {
 			$out = $this->getOutput();
 			$out->addHTML(
 				Html::successBox(
-					$out->msg( 'tux-sst-match-message', $link )->parse()
+					$out->msg( 'tux-sst-match-message', $link )->parse(),
+					'tux-sst-match-message'
 				)
 			);
 		}
