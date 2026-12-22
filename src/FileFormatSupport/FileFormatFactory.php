@@ -17,7 +17,7 @@ use Wikimedia\ObjectFactory\ObjectFactory;
  */
 class FileFormatFactory {
 	/**
-	 * @var (string|array)[]
+	 * @var string[]
 	 * @phpcs-require-sorted-array
 	 */
 	private const FORMATS = [
@@ -54,15 +54,10 @@ class FileFormatFactory {
 			);
 		}
 
-		$spec = self::FORMATS[$format];
-		if ( is_string( $spec ) ) {
-			$spec = [ 'class' => $spec ];
-		}
-
-		// Pass the given params as one item, instead of expanding
-		$spec['args'][] = $group;
-
-		return $this->objectFactory->createObject( $spec );
+		return $this->objectFactory->createObject(
+			[ 'class' => self::FORMATS[$format] ],
+			[ 'extraArgs' => [ $group ] ]
+		);
 	}
 
 	public function loadInstance( string $class, FileBasedMessageGroup $group ): SimpleFormat {

@@ -22,7 +22,8 @@ class FileFormatFactoryTest extends MediaWikiUnitTestCase {
 
 		$fileFormatFactory = new FileFormatFactory(
 			$this->getObjectFactoryMock(
-				[ 'class' => $fileFormatClass, 'args' => [ $messageGroupMock ] ],
+				[ 'class' => $fileFormatClass ],
+				$messageGroupMock,
 				new $fileFormatClass( $messageGroupMock )
 			)
 		);
@@ -42,7 +43,8 @@ class FileFormatFactoryTest extends MediaWikiUnitTestCase {
 
 		$fileFormatFactory = new FileFormatFactory(
 			$this->getObjectFactoryMock(
-				[ 'class' => $fileFormatClass, 'args' => [ $messageGroupMock ] ],
+				[ 'class' => $fileFormatClass ],
+				$messageGroupMock,
 				new $fileFormatClass( $messageGroupMock )
 			)
 		);
@@ -61,10 +63,10 @@ class FileFormatFactoryTest extends MediaWikiUnitTestCase {
 		yield [ 'JsonFFS-x', JsonFormat::class ];
 	}
 
-	private function getObjectFactoryMock( array $fileFormatClass, $fileFormatObject ) {
+	private function getObjectFactoryMock( array $spec, FileBasedMessageGroup $group, $fileFormatObject ) {
 		$mock = $this->createMock( ObjectFactory::class );
 		$mock->method( 'createObject' )
-			->with( $fileFormatClass )
+			->with( $spec, [ 'extraArgs' => [ $group ] ] )
 			->willReturn( $fileFormatObject );
 
 		return $mock;

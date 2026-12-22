@@ -5,7 +5,6 @@ namespace MediaWiki\Extension\Translate\FileFormatSupport;
 
 /** @defgroup FileFormatSupport File format support */
 
-use MediaWiki\Extension\Translate\MessageGroups\FileBasedMessageGroup;
 use MediaWiki\Extension\Translate\MessageLoading\MessageCollection;
 
 /**
@@ -18,8 +17,6 @@ use MediaWiki\Extension\Translate\MessageLoading\MessageCollection;
  * @license GPL-2.0-or-later
  */
 interface FileFormatSupport {
-	public function __construct( FileBasedMessageGroup $group );
-
 	/**
 	 * Set the file's location in the system
 	 * @param string $target Filesystem path for exported files.
