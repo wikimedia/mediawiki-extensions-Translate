@@ -1,0 +1,33 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"searchtranslations": "ترجمے ڳولو",
+	"tux-sst-edit": "ترجمے دی ترمیم کرو",
+	"tux-sst-view-foreign": "$1 تے ݙیکھو",
+	"tux-sst-search": "ڳولو",
+	"tux-sst-search-ph": "ترجمے ڳولو",
+	"tux-sst-search-info": "ڳول معیار ٻئی واضح کرݨ کیتے <code>language:</code> یا <code>group:</code> عمل کار ورتو",
+	"tux-sst-count": "{{PLURAL:$1|ہک نتیجہ ملیا|$1 نتیجے ملئے}}",
+	"tux-sst-facet-language": "زباناں",
+	"tux-sst-facet-group": "پیغام گروپ",
+	"tux-sst-nosolr-title": "ڳول دستیاب نئیں",
+	"tux-sst-nosolr-body": "ایں وکی کول ترجمہ ڳول خدمت نئیں۔",
+	"tux-sst-solr-offline-title": "ڳول دستیاب نئیں",
+	"tux-sst-solr-offline-body": "ڳول خدمت عارضی طور تے دستیاب نئیں۔",
+	"tux-sst-next": "اگلا ›",
+	"tux-sst-prev": "‹ پچھلا",
+	"tux-sst-default": "ترجمے",
+	"tux-sst-translated": "$1 توں ترجمے",
+	"tux-sst-untranslated": "$1 توں کوئی ترجمہ نئیں",
+	"tux-sst-outdated": "$1 توں پراݨے ترجمے",
+	"tux-sst-ellipsis-untranslated": "کوئی ترجمہ نئیں",
+	"tux-sst-ellipsis-outdated": "پراݨے ترجمے",
+	"tux-sst-link-all-match": "سارے ڳول لفظ لوڑو۔",
+	"tux-sst-match-message": "ترجمے ݙکھائے ویندے پئے ہن جیہڑے کہیں وی ڳول لفظ نال ملدے ہن۔ $1",
+	"tux-sst-case-sensitive": "کیس حساس",
+	"tux-sst-error-offset": "ٻئے ڳول نتائج نئیں ݙکھائے ونڄ سڳدے۔ مہربانی کر تے اپݨی ڳول تنگ کرو۔",
+	"tux-sst-error-language": "ایہ زبان ڳول دی ایں قسم نال نئیں ورتی ونڄ سڳدی۔"
+}
