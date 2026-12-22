@@ -4,7 +4,6 @@ declare( strict_types = 1 );
 namespace MediaWiki\Extension\Translate\MessageGroupConfiguration;
 
 use FileDependency;
-use MediaWiki\Extension\Translate\FileFormatSupport\JsonFormat;
 use MediaWiki\Extension\Translate\MessageGroups\MessageGroup;
 use MediaWiki\Extension\Translate\MessageProcessing\StringMatcher;
 use MediaWiki\Extension\Translate\Services;
@@ -93,8 +92,7 @@ class PremadeMediaWikiExtensionGroups {
 		}
 
 		$conf['FILES'] = [
-			// @todo Use 'format' => 'Json' for consistency with YAML-configured groups
-			'class' => JsonFormat::class,
+			'format' => 'Json',
 			'sourcePattern' => $this->path . '/' . $info['file'],
 		];
 

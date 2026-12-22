@@ -261,6 +261,7 @@ class FileBasedMessageGroup extends MessageGroupBase implements MetaYamlSchemaEx
 						'_type' => 'array',
 						'_children' => [
 							'class' => [
+								'_description' => 'Deprecated since 2026.12. Use FILES.format for built-in formats.',
 								'_type' => 'text'
 							],
 							'format' => [

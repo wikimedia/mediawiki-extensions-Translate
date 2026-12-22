@@ -5,6 +5,7 @@ namespace MediaWiki\Extension\Translate\FileFormatSupport;
 
 use InvalidArgumentException;
 use MediaWiki\Extension\Translate\MessageGroups\FileBasedMessageGroup;
+use ReflectionClass;
 use Wikimedia\ObjectFactory\ObjectFactory;
 
 /**
@@ -68,11 +69,29 @@ class FileFormatFactory {
 		return is_string( $spec ) ? [ 'class' => $spec ] : $spec;
 	}
 
+	/**
+	 * @deprecated since 2026.12 Use create() with a registered format identifier.
+	 * Retained for custom formats configured via FILES.class.
+	 */
 	public function loadInstance( string $class, FileBasedMessageGroup $group ): SimpleFormat {
 		if ( !class_exists( $class ) ) {
 			throw new InvalidArgumentException(
 				"Could not find FileFormat class '$class' specified for group '{$group->getId()}'."
 			);
+		}
+
+		// Resolve legacy aliases such as YamlFFS without matching custom subclasses.
+		$canonicalClass = ( new ReflectionClass( $class ) )->getName();
+		foreach ( array_keys( self::FORMATS ) as $format ) {
+			if ( $this->getClassname( $format ) === $canonicalClass ) {
+				wfDeprecatedMsg(
+					"FILES.class is deprecated since Translate 2026.12. " .
+					"Replace 'class: $class' with 'format: $format' in group '{$group->getId()}'.",
+					'2026.12',
+					'Translate'
+				);
+				return $this->create( $format, $group );
+			}
 		}
 
 		return new $class( $group );
