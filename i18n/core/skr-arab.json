@@ -77,6 +77,7 @@
 	"translate-checks-smartformat-plural-count": "<strong>$3</strong> وچ جمع شکلاں دی تعداد غلط ہے۔ اوندے وچ $1 {{PLURAL:$1|جمع شکل|جمع شکلاں}} ہووݨیاں چاہیدیاں ہن۔ حالی $2 {{PLURAL:$2|جمع شکل ݙتی ڳئی ہے|جمع شکلاں ݙتیاں ڳئیاں ہن}}۔",
 	"translate-checks-unicode-plural-missing": "ایں ترجمے وچ <nowiki>{{PLURAL|}}</nowiki> ہووݨا چاہیدا ہے۔",
 	"translate-checks-unicode-plural-unsupported": "ایہہ پیغام <nowiki>{{PLURAL|}}</nowiki> دا معاون نئیں۔",
+	"translate-checks-unicode-plural-syntax": "ہر <nowiki>{{PLURAL|</nowiki> کوں <nowiki>}}</nowiki> نال بند کرو۔",
 	"translate-checks-unicode-plural-invalid": "جمع شکلاں $1 دے طور تے متعین تھیوݨیاں چاہیدیاں ہن۔ ایں ترجمے وچ $2 ہے۔",
 	"translate-checks-pagename": "ناں تھاں تعریف توں بدل ڳیا",
 	"translate-checks-format": "ایہہ ترجمہ تعریف دی پیروی نئیں کریندا یا اوندی نحو غلط ہے: $1",

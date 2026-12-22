@@ -101,7 +101,7 @@
 	"translate-checks-smartformat-plural-count": "Falsche Anzahl an Pluralformen in <strong>$3</strong>. Notwending {{PLURAL:$1|ist eine Pluralform|sind $2 Pluralformen}}. Gegenwärtig {{PLURAL:$2|ist eine Pluralform|sind $2 Pluralformen}} vorhanden.",
 	"translate-checks-unicode-plural-missing": "Diese Übersetzung muss <nowiki>{{PLURAL|}}</nowiki> haben.",
 	"translate-checks-unicode-plural-unsupported": "Diese Nachricht unterstützt kein <nowiki>{{PLURAL|}}</nowiki>.",
-	"translate-checks-unicode-plural-syntax": "Schließe jedes<nowiki>{{PLURAL|</nowiki> mit <nowiki>}}</nowiki>.",
+	"translate-checks-unicode-plural-syntax": "Schließe jedes <nowiki>{{PLURAL|</nowiki> mit <nowiki>}}</nowiki>.",
 	"translate-checks-unicode-plural-invalid": "Pluralformen sollten als $1 definiert sein. Diese Übersetzung enthält $2.",
 	"translate-checks-pagename": "Der Namensraum weicht von dem in der Übersetzungsvorlage ab.",
 	"translate-checks-format": "Diese Übersetzung entspricht nicht der Übersetzungsvorlage oder enthält eine ungültige Syntax: $1",

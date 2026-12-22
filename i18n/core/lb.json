@@ -79,6 +79,7 @@
 	"translate-checks-smartformat-plural-unsupported": "Dëse Message ënnerstëtzt d'Méizuel fir d'Variabel $1 net.",
 	"translate-checks-unicode-plural-missing": "Dës Iwwersetzung brauch <nowiki>{{PLURAL|}}</nowiki>.",
 	"translate-checks-unicode-plural-unsupported": "Dëse Message ënnerstëtzt <nowiki>{{PLURAL|}}</nowiki> net.",
+	"translate-checks-unicode-plural-syntax": "Maacht all <nowiki>{{PLURAL|</nowiki> mat <nowiki>}}</nowiki> zou.",
 	"translate-checks-unicode-plural-invalid": "Méizuelforme sollten als $1 definéiert sinn. An der Iwwersetzung steet $2.",
 	"translate-checks-pagename": "Nummraum geännert duerch d'Definitioun",
 	"translate-checks-format": "Dës Iwwersetzung translation entsprecht net der Definitioun oder huet eng Syntax déi net gëlteg ass: $1",

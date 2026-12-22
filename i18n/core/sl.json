@@ -84,6 +84,7 @@
 	"translate-checks-smartformat-plural-count": "Nepravilno število množinskih oblik v <strong>$3</strong>. Vsebovati mora $1 {{PLURAL:$1|množinsko obliko|množinski obliki|množinske oblike|množinskih oblik}}. Trenutno {{PLURAL:$2|je navedena $2 množinska oblika|sta navedeni $2 množinski obliki|so navedene $2 množinske oblike|je navedenih $2 množinskih oblik}}.",
 	"translate-checks-unicode-plural-missing": "Ta prevod mora vsebovati <nowiki>{{PLURAL|}}</nowiki>.",
 	"translate-checks-unicode-plural-unsupported": "Ta prevod ne podpira <nowiki>{{PLURAL|}}</nowiki>.",
+	"translate-checks-unicode-plural-syntax": "Zaprite vsak <nowiki>{{PLURAL|</nowiki> z <nowiki>}}</nowiki> .",
 	"translate-checks-unicode-plural-invalid": "Množinske oblike morajo biti opredeljene kot $1. Ta prevod vsebuje $2.",
 	"translate-checks-pagename": "Imenski prostor je drugačen kot v opredelitvi",
 	"translate-checks-format": "Ta prevod ne sledi opredelitvi ali ima neveljavno skladnjo: $1",
