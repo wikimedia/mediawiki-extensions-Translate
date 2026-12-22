@@ -20,8 +20,8 @@
 		trigger.insertAdjacentElement( 'afterend', showButton );
 		showButton.insertAdjacentElement( 'afterend', clearButton );
 
-		const languages = mw.config.get( 'wgTranslateLanguages' );
-		mw.translate.addExtraLanguagesToLanguageData( languages, [ 'SP' ] );
+		const { supportedLanguages } = require( 'ext.translate.languages' );
+		mw.translate.addExtraLanguagesToLanguageData( supportedLanguages, [ 'SP' ] );
 
 		function update( value ) {
 			if ( value === '' ) {
@@ -43,7 +43,7 @@
 		} );
 
 		$( showButton ).uls( {
-			languages: languages,
+			languages: supportedLanguages,
 			onSelect: function ( language ) {
 				trigger.value = '/' + language;
 				update( language );

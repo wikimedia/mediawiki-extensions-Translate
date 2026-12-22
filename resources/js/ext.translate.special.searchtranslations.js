@@ -1,6 +1,7 @@
 ( function () {
 	'use strict';
 
+	const { supportedLanguages } = require( 'ext.translate.languages' );
 	var resultGroups;
 
 	$( function () {
@@ -114,7 +115,7 @@
 		}
 
 		Object.keys( languages ).forEach( function ( lang ) {
-			ulslanguages[ lang ] = mw.config.get( 'wgTranslateLanguages' )[ lang ];
+			ulslanguages[ lang ] = supportedLanguages[ lang ];
 		} );
 
 		mw.translate.addExtraLanguagesToLanguageData( ulslanguages, [ 'SP' ] );
@@ -375,8 +376,8 @@
 	}
 
 	function sortLanguages( languageA, languageB ) {
-		var languageNameA = mw.config.get( 'wgTranslateLanguages' )[ languageA ] || languageA,
-			languageNameB = mw.config.get( 'wgTranslateLanguages' )[ languageB ] || languageB;
+		var languageNameA = supportedLanguages[ languageA ] || languageA,
+			languageNameB = supportedLanguages[ languageB ] || languageB;
 
 		return languageNameA.localeCompare( languageNameB );
 	}
@@ -386,7 +387,7 @@
 	}
 
 	function getLanguageLabel( languageCode ) {
-		return mw.config.get( 'wgTranslateLanguages' )[ languageCode ] || languageCode;
+		return supportedLanguages[ languageCode ] || languageCode;
 	}
 
 	// Build a selected box to show the selected items
