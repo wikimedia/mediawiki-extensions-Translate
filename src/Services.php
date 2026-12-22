@@ -47,6 +47,7 @@ use MediaWiki\Extension\Translate\TranslatorSandbox\TranslationStashReader;
 use MediaWiki\Extension\Translate\TtmServer\TtmServerFactory;
 use MediaWiki\Extension\Translate\Utilities\ConfigHelper;
 use MediaWiki\Extension\Translate\Utilities\ParsingPlaceholderFactory;
+use MediaWiki\Extension\Translate\Utilities\Yaml;
 use MediaWiki\MediaWikiServices;
 use Psr\Container\ContainerInterface;
 
@@ -295,5 +296,10 @@ class Services implements ContainerInterface {
 	/** @since 2025.03 */
 	public function getWorkflowStatesMessageGroupLoader(): WorkflowStatesMessageGroupLoader {
 		return $this->get( 'Translate:WorkflowStatesMessageGroupLoader' );
+	}
+
+	/** @since 2026.12 */
+	public function getYaml(): Yaml {
+		return $this->get( 'Translate:Yaml' );
 	}
 }

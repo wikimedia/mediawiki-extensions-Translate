@@ -9,6 +9,7 @@
  * @file
  */
 
+use MediaWiki\Extension\Translate\ConfigNames;
 use MediaWiki\Extension\Translate\MessageGroupConfiguration\MessageGroupConfigurationParser;
 use MediaWiki\Extension\Translate\Utilities\Yaml;
 use MediaWiki\Maintenance\Maintenance;
@@ -31,7 +32,7 @@ class YamlTests extends Maintenance {
 	}
 
 	public function execute() {
-		global $wgTranslateGroupFiles, $wgTranslateYamlLibrary;
+		$groupFiles = $this->getConfig()->get( ConfigNames::GroupFiles );
 		$documents = [];
 		$times = [];
 		$mems = [];
@@ -41,10 +42,10 @@ class YamlTests extends Maintenance {
 			$mempeaks[$driver] = -memory_get_peak_usage( true );
 			$mems[$driver] = -memory_get_usage( true );
 			$times[$driver] = -ConvertibleTimestamp::hrtime();
-			$wgTranslateYamlLibrary = $driver;
+			$yaml = new Yaml( $driver );
 			$documents[$driver] = [];
-			foreach ( $wgTranslateGroupFiles as $file ) {
-				foreach ( self::parseGroupFile( $file ) as $id => $docu ) {
+			foreach ( $groupFiles as $file ) {
+				foreach ( self::parseGroupFile( $file, $yaml ) as $id => $docu ) {
 					$documents[$driver]["$file-$id"] = $docu;
 				}
 			}
@@ -56,20 +57,20 @@ class YamlTests extends Maintenance {
 
 			self::sortNestedArrayAssoc( $documents[$driver] );
 			file_put_contents( "yaml-test-$driver.txt", var_export( $documents[$driver], true ) );
-			file_put_contents( "yaml-output-$driver.txt", Yaml::dump( $documents[$driver] ) );
+			file_put_contents( "yaml-output-$driver.txt", $yaml->dump( $documents[$driver] ) );
 		}
 		var_dump( $times );
 		var_dump( $mems );
 		var_dump( $mempeaks );
 	}
 
-	public static function parseGroupFile( string $filename ): array {
+	public static function parseGroupFile( string $filename, Yaml $yaml ): array {
 		$data = file_get_contents( $filename );
 		$documents = preg_split( "/^---$/m", $data, -1, PREG_SPLIT_NO_EMPTY );
 		$groups = [];
-		$template = false;
+		$template = [];
 		foreach ( $documents as $document ) {
-			$document = Yaml::loadString( $document );
+			$document = $yaml->loadString( $document );
 			if ( isset( $document['TEMPLATE'] ) ) {
 				$template = $document['TEMPLATE'];
 			} else {

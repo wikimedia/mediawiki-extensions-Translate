@@ -3,7 +3,7 @@ declare( strict_types = 1 );
 
 namespace MediaWiki\Extension\Translate\Utilities;
 
-use MediaWikiIntegrationTestCase;
+use MediaWikiUnitTestCase;
 
 /**
  * Tests for yaml wrapper.
@@ -12,30 +12,28 @@ use MediaWikiIntegrationTestCase;
  * @license GPL-2.0-or-later
  * @covers \MediaWiki\Extension\Translate\Utilities\Yaml
  */
-class YamlTest extends MediaWikiIntegrationTestCase {
-	protected function setUp(): void {
-		parent::setUp();
-		$this->overrideConfigValue( 'TranslateYamlLibrary', 'phpyaml' );
+class YamlTest extends MediaWikiUnitTestCase {
+	public function testGetLibraryReturnsConfiguredLibrary(): void {
+		$this->assertSame( 'spyc', ( new Yaml( 'spyc' ) )->getLibrary() );
 	}
 
-	public function testGetLibraryReturnsConfiguredLibrary(): void {
-		$this->overrideConfigValue( 'TranslateYamlLibrary', 'spyc' );
-		$this->assertSame( 'spyc', Yaml::getLibrary() );
+	public function testSpycRoundTrip(): void {
+		$yaml = new Yaml( 'spyc' );
+		$data = [ 'a' => 'b' ];
+		$this->assertSame( $data, $yaml->loadString( $yaml->dump( $data ) ) );
 	}
 
 	public function testGetLibraryDetectsDefault(): void {
-		$this->overrideConfigValue( 'TranslateYamlLibrary', null );
 		$expectedLibrary = function_exists( 'yaml_parse' ) ? 'phpyaml' : 'spyc';
-		$this->assertSame( $expectedLibrary, Yaml::getLibrary() );
+		$this->assertSame( $expectedLibrary, ( new Yaml( null ) )->getLibrary() );
 	}
 
 	/**
-	 * TODO: test other drivers too.
 	 * @requires function yaml_parse
 	 * @dataProvider provideTestLoadString
 	 */
 	public function testLoadStringPhpyaml( string $input, array $expected, string $comment ): void {
-		$output = Yaml::loadString( $input );
+		$output = ( new Yaml( 'phpyaml' ) )->loadString( $input );
 		$this->assertEquals( $expected, $output, $comment );
 	}
 

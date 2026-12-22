@@ -20,7 +20,7 @@ class MessageGroupConfigurationParser {
 	private ?array $baseSchema = null;
 	private FileFormatFactory $fileFormatFactory;
 
-	public function __construct() {
+	public function __construct( private readonly Yaml $yaml ) {
 		// Don't perform validations if library not available
 		if ( class_exists( MetaYaml::class ) ) {
 			$this->baseSchema = $this->getBaseSchema();
@@ -96,7 +96,7 @@ class MessageGroupConfigurationParser {
 		$template = [];
 
 		foreach ( $documents as $document ) {
-			$document = Yaml::loadString( $document );
+			$document = $this->yaml->loadString( $document );
 
 			if ( isset( $document['TEMPLATE'] ) ) {
 				$template = $document['TEMPLATE'];
@@ -157,7 +157,7 @@ class MessageGroupConfigurationParser {
 	}
 
 	public function getBaseSchema(): array {
-		return Yaml::load( __DIR__ . '/../../data/group-yaml-schema.yaml' );
+		return $this->yaml->load( __DIR__ . '/../../data/group-yaml-schema.yaml' );
 	}
 
 	/**

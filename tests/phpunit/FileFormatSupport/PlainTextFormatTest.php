@@ -125,7 +125,7 @@ class PlainTextFormatTest extends MediaWikiIntegrationTestCase {
 		$root = $this->getNewTempDirectory();
 		$output = $this->getNewTempDirectory();
 		$this->overrideConfigValue( 'TranslateGroupRoot', $root );
-		$parser = new MessageGroupConfigurationParser();
+		$parser = new MessageGroupConfigurationParser( $this->getServiceContainer()->get( 'Translate:Yaml' ) );
 		$configs = $parser->getHopefullyValidConfigurations(
 			file_get_contents( __DIR__ . '/../data/PlainTextFormat-fastlane.yaml' ),
 			function ( $index, $config, $error ) {

@@ -3,7 +3,7 @@ declare( strict_types = 1 );
 
 namespace MediaWiki\Extension\Translate\MessageGroupConfiguration;
 
-use MediaWiki\Extension\Translate\Utilities\Yaml;
+use MediaWiki\Extension\Translate\Services;
 use MediaWikiIntegrationTestCase;
 
 /**
@@ -18,6 +18,7 @@ use MediaWikiIntegrationTestCase;
  */
 class PremadeMediaWikiExtensionGroupsIntegrationTest extends MediaWikiIntegrationTestCase {
 	public function testParsing(): void {
+		$yaml = Services::getInstance()->getYaml();
 		$defs = __DIR__ . '/../data/mediawiki-extensions.txt';
 		$path = '%GROUPROOT%/mediawiki-extensions/extensions';
 		$foo = new PremadeMediaWikiExtensionGroups( $defs, $path );
@@ -28,15 +29,15 @@ class PremadeMediaWikiExtensionGroupsIntegrationTest extends MediaWikiIntegratio
 		$this->assertCount( 5, $list, 'Right number of groups were created' );
 
 		$this->assertArrayHasKey( 'ext-wikimediamessages', $list );
-		$expected = Yaml::load( __DIR__ . '/../data/MediaWikiExtensionTest-conf2.yaml' );
+		$expected = $yaml->load( __DIR__ . '/../data/MediaWikiExtensionTest-conf2.yaml' );
 		$this->assertEquals( $expected, $list['ext-wikimediamessages']->getConfiguration() );
 
 		$this->assertArrayHasKey( 'ext-examplejsonextension', $list );
-		$expected = Yaml::load( __DIR__ . '/../data/MediaWikiExtensionTest-conf3.yaml' );
+		$expected = $yaml->load( __DIR__ . '/../data/MediaWikiExtensionTest-conf3.yaml' );
 		$this->assertEquals( $expected, $list['ext-examplejsonextension']->getConfiguration() );
 
 		$this->assertArrayHasKey( 'ext-exampleextension2', $list );
-		$expected = Yaml::load( __DIR__ . '/../data/MediaWikiExtensionTest-conf4.yaml' );
+		$expected = $yaml->load( __DIR__ . '/../data/MediaWikiExtensionTest-conf4.yaml' );
 		$this->assertEquals( $expected, $list['ext-exampleextension2']->getConfiguration() );
 
 		$this->assertArrayHasKey( 'ext-languagesmodified', $list );

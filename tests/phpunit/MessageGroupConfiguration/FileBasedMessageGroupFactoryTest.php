@@ -19,7 +19,7 @@ class FileBasedMessageGroupFactoryTest extends MediaWikiIntegrationTestCase {
 		];
 
 		$this->factory = new FileBasedMessageGroupFactory(
-			new MessageGroupConfigurationParser(),
+			new MessageGroupConfigurationParser( $this->getServiceContainer()->get( 'Translate:Yaml' ) ),
 			new MessageGroupFactory( new MessageGroupTypeRegistry() ),
 			'en',
 			new ServiceOptions( FileBasedMessageGroupFactory::SERVICE_OPTIONS, $config )

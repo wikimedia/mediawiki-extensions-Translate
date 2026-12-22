@@ -22,7 +22,7 @@ use RuntimeException;
 class YamlFormat extends SimpleFormat implements MetaYamlSchemaExtender {
 	private ArrayFlattener $flattener;
 
-	public function __construct( FileBasedMessageGroup $group ) {
+	public function __construct( FileBasedMessageGroup $group, private readonly Yaml $yaml ) {
 		parent::__construct( $group );
 
 		// Obtains object used to flatten and unflatten arrays. In this implementation
@@ -45,7 +45,7 @@ class YamlFormat extends SimpleFormat implements MetaYamlSchemaExtender {
 		$authors = $matches[1];
 
 		// Then messages.
-		$messages = Yaml::loadString( $data );
+		$messages = $this->yaml->loadString( $data );
 
 		// Some groups have messages under language code
 		if ( isset( $this->extra['codeAsRoot'] ) ) {
@@ -106,7 +106,7 @@ class YamlFormat extends SimpleFormat implements MetaYamlSchemaExtender {
 			$messages = [ $code => $messages ];
 		}
 
-		$output .= Yaml::dump( $messages );
+		$output .= $this->yaml->dump( $messages );
 
 		return $output;
 	}
@@ -119,7 +119,7 @@ class YamlFormat extends SimpleFormat implements MetaYamlSchemaExtender {
 		$native = Utilities::getLanguageName( $code, $code );
 		$output = "# Messages for $name ($native)\n";
 		$output .= "# Exported from $wgSitename\n";
-		$output .= "# Export driver: " . Yaml::getLibrary() . "\n";
+		$output .= "# Export driver: " . $this->yaml->getLibrary() . "\n";
 
 		return $output;
 	}

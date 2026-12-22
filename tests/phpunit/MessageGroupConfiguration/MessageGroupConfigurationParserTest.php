@@ -22,7 +22,7 @@ class MessageGroupConfigurationParserTest extends MediaWikiIntegrationTestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
-		$this->parser = new MessageGroupConfigurationParser();
+		$this->parser = new MessageGroupConfigurationParser( $this->getServiceContainer()->get( 'Translate:Yaml' ) );
 	}
 
 	private function loadFixture( string $filename ): array {

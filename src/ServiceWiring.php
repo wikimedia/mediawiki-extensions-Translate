@@ -10,6 +10,7 @@
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Extension\Translate\Cache\PersistentCache;
 use MediaWiki\Extension\Translate\Cache\PersistentDatabaseCache;
+use MediaWiki\Extension\Translate\ConfigNames;
 use MediaWiki\Extension\Translate\FileFormatSupport\FileFormatFactory;
 use MediaWiki\Extension\Translate\HookRunner;
 use MediaWiki\Extension\Translate\LogNames;
@@ -69,6 +70,7 @@ use MediaWiki\Extension\Translate\TtmServer\TtmServerFactory;
 use MediaWiki\Extension\Translate\Utilities\ConfigHelper;
 use MediaWiki\Extension\Translate\Utilities\ParsingPlaceholderFactory;
 use MediaWiki\Extension\Translate\Utilities\StringComparators\SimpleStringComparator;
+use MediaWiki\Extension\Translate\Utilities\Yaml;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MediaWikiServices;
 
@@ -143,7 +145,7 @@ return [
 		MediaWikiServices $services
 	): FileBasedMessageGroupFactory {
 		return new FileBasedMessageGroupFactory(
-			new MessageGroupConfigurationParser(),
+			new MessageGroupConfigurationParser( $services->get( 'Translate:Yaml' ) ),
 			$services->get( 'Translate:MessageGroupFactory' ),
 			$services->getContentLanguageCode()->toString(),
 			new ServiceOptions(
@@ -550,5 +552,9 @@ return [
 				$services->getMainConfig()
 			),
 		);
+	},
+
+	'Translate:Yaml' => static function ( MediaWikiServices $services ): Yaml {
+		return new Yaml( $services->getMainConfig()->get( ConfigNames::YamlLibrary ) );
 	},
 ];

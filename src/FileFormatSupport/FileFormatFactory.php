@@ -17,7 +17,7 @@ use Wikimedia\ObjectFactory\ObjectFactory;
  */
 class FileFormatFactory {
 	/**
-	 * @var string[]
+	 * @var (string|array)[]
 	 * @phpcs-require-sorted-array
 	 */
 	private const FORMATS = [
@@ -32,7 +32,10 @@ class FileFormatFactory {
 		'Java' => JavaFormat::class,
 		'Json' => JsonFormat::class,
 		'PlainText' => PlainTextFormat::class,
-		'Yaml' => YamlFormat::class
+		'Yaml' => [
+			'class' => YamlFormat::class,
+			'services' => [ 'Translate:Yaml' ],
+		]
 	];
 
 	public function __construct(
@@ -55,9 +58,14 @@ class FileFormatFactory {
 		}
 
 		return $this->objectFactory->createObject(
-			[ 'class' => self::FORMATS[$format] ],
+			$this->getSpec( $format ),
 			[ 'extraArgs' => [ $group ] ]
 		);
+	}
+
+	private function getSpec( string $format ): array {
+		$spec = self::FORMATS[$format];
+		return is_string( $spec ) ? [ 'class' => $spec ] : $spec;
 	}
 
 	public function loadInstance( string $class, FileBasedMessageGroup $group ): SimpleFormat {
@@ -75,6 +83,6 @@ class FileFormatFactory {
 			throw new InvalidArgumentException( "Unknown format $format" );
 		}
 
-		return self::FORMATS[$format];
+		return $this->getSpec( $format )['class'];
 	}
 }
