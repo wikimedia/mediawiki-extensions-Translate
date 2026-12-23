@@ -136,6 +136,7 @@
 	"translate-checks-smartformat-plural-count": "<strong>$3</strong>中的复数形式数量不正确。它必须有$1个{{PLURAL:$1|复数形式}}。目前给出了$2个{{PLURAL:$2|复数形式}}。",
 	"translate-checks-unicode-plural-missing": "这个翻译必须有<nowiki>{{PLURAL|}}</nowiki>。",
 	"translate-checks-unicode-plural-unsupported": "此消息不支持<nowiki>{{PLURAL|}}</nowiki>。",
+	"translate-checks-unicode-plural-syntax": "使用<nowiki>}}</nowiki>闭合每个<nowiki>{{PLURAL|</nowiki>。",
 	"translate-checks-unicode-plural-invalid": "复数形式应定义为$1。此翻译包含$2。",
 	"translate-checks-pagename": "定义中的命名空间被更改",
 	"translate-checks-format": "该翻译没有遵循定义或有无效句法：$1",

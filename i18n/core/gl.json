@@ -84,6 +84,7 @@
 	"translate-checks-smartformat-plural-count": "Número incorrecto de formas de plural en <strong>$3</strong>. Debe ter $1 {{PLURAL:$1|forma|formas}} de plural. Actualmente {{PLURAL:$2|indicouse|indicáronse}} $2 {{PLURAL:$2|forma|formas}} de plural.",
 	"translate-checks-unicode-plural-missing": "Esta tradución debe conter <nowiki>{{PLURAL|}}</nowiki>.",
 	"translate-checks-unicode-plural-unsupported": "Esta mensaxe non admite <nowiki>{{PLURAL|}}</nowiki>.",
+	"translate-checks-unicode-plural-syntax": "Pecha cada <nowiki>{{PLURAL|</nowiki> con <nowiki>}}</nowiki>.",
 	"translate-checks-unicode-plural-invalid": "As formas do plural deben definirse como $1. Esta tradución contén $2.",
 	"translate-checks-pagename": "O espazo de nomes é diferente con respecto ao presente na definición",
 	"translate-checks-format": "Esta tradución non segue a definición ou ten unha sintaxe non válida: $1",
