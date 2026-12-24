@@ -111,7 +111,7 @@
 	"pt-parse-nested": "Verschachtelt &lt;translate&gt;-Iwweraetzungs-Eenheete sinn net méiglech.\nText vum Tag: <pre>$1</pre>",
 	"pt-shake-multiple": "E puer Markéierunge fir Iwwersetzungseenheete fir eng Iwwersetzungs-Eenheet.\nPasst op, datt Iwwersetzungseenheete mat eidelen Zeile getrennt ginn.\nText vun der Iwwersetzungseenheet: <pre>$1</pre>",
 	"pt-shake-position": "Markéierungen fir Iwwersetzungseenheeten op enger onerwaarter Plaz.\nText fir Iwwersetzungseenheet: <pre>$1</pre>",
-	"pt-shake-empty": "Iwwersetzungs-Eenheete fir Marker $1 eidelmaachen.",
+	"pt-shake-empty": "Iwwersetzungseenheet fir de Marker „$1“ eidel maachen.",
 	"log-description-pagetranslation": "Logbuch fir Aktiounen am Zesummenhang mam System fir Säiteniwwersetzungen",
 	"log-name-pagetranslation": "Logbuch vun de Säiteniwwersetzungen",
 	"logentry-pagetranslation-mark": "$1 {{GENDER:$2|huet}} d'Säit $3 markéiert fir z'iwwersetzen",
