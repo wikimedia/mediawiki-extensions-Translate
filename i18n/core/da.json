@@ -89,6 +89,7 @@
 	"translate-checks-smartformat-plural-count": "Forkert antal flertalsformer i <strong>$3</strong>. Den skal have $1 {{PLURAL:$1|flertalsform|flertalsformer}}. I øjeblikket er $2 {{PLURAL:$2|flertalsform|flertalsformer}} angivet.",
 	"translate-checks-unicode-plural-missing": "Denne oversættelse skal have<nowiki>{{PLURAL|}}</nowiki>.",
 	"translate-checks-unicode-plural-unsupported": "Denne besked understøttes ikke<nowiki>{{PLURAL|}}</nowiki>.",
+	"translate-checks-unicode-plural-syntax": "Luk hver <nowiki>{{PLURAL|</nowiki> med<nowiki>}}</nowiki> .",
 	"translate-checks-unicode-plural-invalid": "Flertalsformer bør defineres som $1. Denne oversættelse indeholder $2.",
 	"translate-checks-pagename": "Navnerum er anderledes end i originalen",
 	"translate-checks-format": "Denne oversættelse følger ikke originalen eller har ugyldig syntaks: $1",
