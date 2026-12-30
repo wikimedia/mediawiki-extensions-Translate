@@ -170,7 +170,7 @@
 	"translate-manage-action-ignore": "Huwag pansinin",
 	"translate-manage-action-fuzzy": "Mga salinwikang inangkat at malabo",
 	"translate-manage-nochanges": "Walang mga pagbabago sa mga pagbibigay-kahulugan ng mensahe para sa pangkat na ito.",
-	"translate-manage-nochanges-other": "Walang mga pagbabago para sa wikang ito.\nGamitin ang kawing sa ibaba upang maibalik ang tanawin ng mga detalye ng pangkat.",
+	"translate-manage-nochanges-other": "Walang mga pagbabago para sa wikang ito.\nGamitin ang link sa ibaba upang maibalik ang tanawin ng mga detalye ng pangkat.",
 	"translate-manage-inconsistent": "Nakapansin ng kataliwasan sa kahilingan.\nPakisuri para sa mga pagbabago at subukan uli.\nMga detalye: $1.",
 	"translate-manage-toolong": "Lumampas na sa pinakamataas na panahon ng pagsasagawa na $1 {{PLURAL:$1|segundo|mga segundo}}.\nMangyaring ipasang muli ang pormularyo upang magpatuloy sa pagsasagawa.",
 	"translate-manage-import-summary": "Nag-aangkat ng isang bagong bersyon mula sa pinagmumulang nasa labas",
