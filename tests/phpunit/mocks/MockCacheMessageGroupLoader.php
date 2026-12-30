@@ -1,5 +1,8 @@
 <?php
 
+use MediaWiki\Extension\Translate\MessageGroupProcessing\CachedMessageGroupLoader;
+use MediaWiki\Extension\Translate\MessageGroupProcessing\MessageGroupLoader;
+
 class MockCacheMessageGroupLoader implements MessageGroupLoader, CachedMessageGroupLoader {
 
 	public function getGroups(): array {

@@ -7,6 +7,7 @@
  */
 
 use MediaWiki\Extension\Translate\MessageGroupProcessing\MessageGroups;
+use MediaWiki\Extension\Translate\MessageGroups\FileBasedMessageGroup;
 use MediaWiki\Maintenance\Maintenance;
 
 // Standard boilerplate to define $IP

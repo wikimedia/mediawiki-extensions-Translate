@@ -6,9 +6,11 @@
  * @license GPL-2.0-or-later
  */
 
+use MediaWiki\Extension\Translate\MessageGroups\MessageGroup;
+use MediaWiki\Extension\Translate\MessageGroups\MessageGroupBase;
 use MediaWiki\Extension\Translate\Utilities\Utilities;
 
-/** @covers \FileBasedMessageGroup */
+/** @covers \MediaWiki\Extension\Translate\MessageGroups\FileBasedMessageGroup */
 class ExclusionInclusionListTest extends MediaWikiIntegrationTestCase {
 
 	private MessageGroup $group;
