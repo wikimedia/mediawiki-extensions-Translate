@@ -127,6 +127,8 @@
 	"translate-translations-history-short": "a",
 	"translate-translations-last-edit-header": "Viimane muudatus",
 	"translate-translations-last-edit": "$1 – $2",
+	"translate-translations-status-header": "Olek",
+	"translate-translations-status-outdated": "Iganenud",
 	"languagestats": "Keele arvandmed",
 	"languagestats-summary": "Sel lehel esitatakse tõlkimise statistika kõigi sõnumirühmade jaoks antud keeles.",
 	"messagegroupstats-summary": "Siin leheküljel näidatakse sõnumirühma arvandmeid.",
